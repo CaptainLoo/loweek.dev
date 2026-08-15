@@ -12,32 +12,50 @@ technologies:
   - Stripe Connect
   - Tailwind CSS
 outcome: >-
-  A working marketplace MVP: API-synced catalog, listings with photos,
-  per-seller carts and Stripe Connect payments with a platform commission.
+  A marketplace in production at riftmarket.ca: API-synced catalog, listings
+  with photos, per-seller carts and Stripe Connect payments with a platform
+  commission.
 summary: >-
-  Canadian marketplace for Riftbound single cards: catalog, listings,
-  multi-seller Stripe Connect payments.
-cover: ../../../assets/covers/riftmarket.svg
+  Canadian marketplace for Riftbound single cards, in production: catalog,
+  listings, multi-seller Stripe Connect payments.
+cover: ../../../assets/shots/riftmarket-home.png
+gallery:
+  - ../../../assets/shots/riftmarket-cards.png
+links:
+  demo: https://riftmarket.ca
 confidential: false
 date: 2026-05-01
 order: 1
 ---
 
-## The starting point
+## A market that did not exist
 
 Riftbound is taking off, but buying a specific card in Canada was an obstacle
-course: US or European platforms, currency fees, customs. A local marketplace
-was missing.
+course: US or European platforms, currency fees, customs. Selling was worse —
+no structured local channel. I built the missing marketplace: **prices in
+Canadian dollars, community rooted in Toronto**.
 
-## What I built
+## Building a marketplace, not a catalog
 
-A complete platform: authentication, a card catalog automatically synced from a
-reference API, seller listings with photos, per-seller carts and Stripe Connect
-checkout, which splits funds between sellers and collects the platform
-commission. Admin tools included.
+The hard part of a marketplace is not displaying cards, it is moving money
+cleanly between strangers:
 
-## What it changes
+- **Stripe Connect** splits every payment between the sellers involved and
+  collects the platform commission — no money passing through a personal
+  account, compliance handled by Stripe.
+- **Per-seller carts**: a buyer ordering from three sellers creates three
+  distinct transactions, each with its own shipping.
+- **Row Level Security** (Supabase): each seller can only read and edit their
+  own listings, enforced at the database level itself.
 
-Canadian players buy and sell locally, in Canadian dollars. On the practical
-side, the project demonstrates building a full transactional product: data,
-payments, multi-seller compliance.
+## The catalog that fills itself
+
+Listing thousands of cards by hand would have killed the project. The catalog
+syncs automatically from a reference API (Riftcodex): new sets appear without
+data entry, sellers just create their listings on top, photos included.
+
+## In production
+
+The site runs at [riftmarket.ca](https://riftmarket.ca) with its first sellers
+and first transactions. Version after version (V1.2 today), it evolves with
+community feedback — the same reflex as in ops: ship, measure, fix.

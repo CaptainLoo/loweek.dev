@@ -2,9 +2,9 @@
 title: Automatisation du service client
 category: pro
 context: >-
-  Chez Banana Games & Hobby, les messages clients et les événements
-  opérationnels arrivaient par plusieurs canaux séparés : suivi difficile,
-  priorisation au jugé, réponses dispersées.
+  Chez Banana Games & Hobby, les demandes clients arrivaient par cinq canaux
+  séparés : e-mail, Gmail, Shopify Inbox, Instagram et Discord. Une dizaine de
+  messages par canal chaque jour, sans personne dédiée au service client.
 role: Conception et mise en place du workflow de bout en bout
 technologies:
   - API
@@ -12,34 +12,52 @@ technologies:
   - Agent IA
   - Slack
 outcome: >-
-  Une file de traitement unique dans Slack : triage simplifié, meilleure
-  visibilité sur les demandes, moins de changements d'outils, avec supervision
-  humaine maintenue.
+  Environ 50 messages par jour centralisés dans une seule file Slack, traités
+  sans poste dédié : gain de temps considérable et délai de réponse
+  drastiquement réduit, avec supervision humaine maintenue.
 summary: >-
-  API + Shopify Flow + agent IA + Slack : tous les canaux clients centralisés
-  dans une seule file de traitement.
+  Cinq canaux clients centralisés par API, Shopify Flow et agent IA dans une
+  file Slack unique : ~50 messages/jour traités sans personne dédiée.
 cover: ../../../assets/covers/automatisation-service-client.svg
 confidential: false
 date: 2026-03-01
 order: 1
 ---
 
-## Le point de départ
+## Cinq boîtes de réception, zéro visibilité
 
-Une boutique e-commerce à fort volume reçoit des demandes de partout : e-mails,
-canaux de vente, événements de commande, incidents de livraison. Chaque source
-avait son outil, son onglet, son délai. Le tri consommait du temps d'équipe et
-les demandes urgentes n'étaient pas toujours vues en premier.
+Une boutique TCG à fort volume reçoit des demandes partout où vivent ses
+clients : l'e-mail du site, une boîte Gmail, Shopify Inbox, les DM Instagram et
+le serveur Discord de la communauté. Une dizaine de messages par canal et par
+jour, soit une cinquantaine au total — sans personne dédiée au service client.
+Chaque canal avait son onglet, ses oublis et son délai. Les urgences
+(commande bloquée, précommande à modifier) attendaient derrière des questions
+générales.
 
-## Ce que j'ai construit
+## Le circuit
 
-Un workflow qui connecte les sources entre elles : des API et Shopify Flow
-captent les messages et les événements, un agent IA les traite ou les structure,
-puis tout est transmis dans un canal Slack centralisé, lisible par toute
-l'équipe.
+![Schéma du workflow : cinq canaux captés par API et Shopify Flow, structurés par un agent IA, centralisés dans une file Slack unique avec supervision humaine](../../../assets/diagrams/workflow-service-client.svg)
 
-## Ce que ça change
+Des connexions API et Shopify Flow captent chaque message et chaque événement
+de commande à la source. Un agent IA les trie et les structure : qui écrit,
+sur quel canal, à propos de quelle commande, avec quel niveau d'urgence. Tout
+atterrit dans un canal Slack unique, lisible par toute l'équipe, là où elle
+travaille déjà.
 
-- une file de travail commune au lieu de cinq outils ouverts ;
-- un triage simplifié et une vraie visibilité sur les demandes ;
-- l'IA prépare le travail, l'humain garde la supervision et la décision.
+## Les choix qui comptent
+
+- **Slack plutôt qu'un helpdesk payant.** L'équipe vivait déjà dans Slack ;
+  ajouter un outil de ticketing aurait déplacé le problème (un canal de plus)
+  et ajouté un abonnement. La file unique réutilise l'existant.
+- **L'IA prépare, l'humain décide.** L'agent structure et priorise, mais
+  aucune réponse ne part sans validation humaine. Sur une clientèle de
+  passionnés, le ton compte autant que la réponse.
+- **Les événements de commande comme les messages.** Un remboursement ou une
+  livraison en retard entre dans la même file qu'un DM : le contexte complet
+  est au même endroit au moment de répondre.
+
+## Le résultat
+
+Une cinquantaine de messages par jour sont traités sans poste dédié au service
+client. Le tri manuel a disparu, le délai de réponse a été drastiquement
+réduit, et plus aucune demande ne se perd dans un onglet oublié.

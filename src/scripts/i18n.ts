@@ -14,7 +14,8 @@ type UIDict = {
     pro: { label: string; blurb: string };
     experiences: { label: string; blurb: string };
   };
-  home: { projectsCta: string; experiencesCta: string; featured: string };
+  home: { projectsCta: string; experiencesCta: string; featured: string; about: string };
+  studyCta: { title: string; email: string; linkedin: string };
   projects: {
     title: string;
     intro: string;
@@ -59,6 +60,12 @@ export const ui: Record<Locale, UIDict> = {
       projectsCta: 'Voir les projets',
       experiencesCta: 'Voir le parcours',
       featured: 'Projets phares',
+      about: 'À propos',
+    },
+    studyCta: {
+      title: 'Un défi d’opérations ou d’automatisation ? Parlons-en.',
+      email: 'M’écrire',
+      linkedin: 'LinkedIn',
     },
     projects: {
       title: 'Projets',
@@ -122,6 +129,12 @@ export const ui: Record<Locale, UIDict> = {
       projectsCta: 'View projects',
       experiencesCta: 'View experience',
       featured: 'Selected work',
+      about: 'About',
+    },
+    studyCta: {
+      title: 'An operations or automation challenge? Let’s talk.',
+      email: 'Email me',
+      linkedin: 'LinkedIn',
     },
     projects: {
       title: 'Projects',

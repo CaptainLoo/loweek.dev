@@ -22,19 +22,19 @@ date: 2026-06-01
 order: 4
 ---
 
-## The starting point
+## One subscription too many
 
 The store relied on a SaaS loyalty service whose subscription weighed on margins,
 for what was ultimately a simple need: rewarding regular customers with ranks and
 discounts.
 
-## What I built
+## Bringing the program in-house
 
 An internal Shopify application: each customer progresses through loyalty ranks
 based on purchase history, and each rank automatically unlocks discounts at
 checkout.
 
-## What it changes
+## What the store gains
 
 The program now belongs to the store: no subscription, freely adjustable rules,
 and an experience integrated into the existing checkout flow.

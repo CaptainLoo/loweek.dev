@@ -8,3 +8,5 @@ missions:
   - 'Vente et conseil client, gestion du point de vente'
 technologies:
   - Outils de diagnostic
+
+compact: true

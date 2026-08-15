@@ -28,7 +28,7 @@ function formatPeriod(start: Date, end: Date | null): string {
   <ol class="timeline" role="list">
     {
       experiences.map((experience, i) => (
-        <li class="entry" data-reveal>
+        <li class="entry" class:list={{ compact: experience.data.compact }} data-reveal>
           <div class="entry-meta">
             <p class="mono period" class:list={{ current: experience.data.end === null }}>
               {formatPeriod(experience.data.start, experience.data.end)}
@@ -39,18 +39,24 @@ function formatPeriod(start: Date, end: Date | null): string {
               {experience.data.position}
               <span class="company">{experience.data.company}</span>
             </h2>
-            <ul class="missions" role="list">
-              {experience.data.missions.map((mission) => (
-                <li>{mission}</li>
-              ))}
-            </ul>
-            {experience.data.technologies && experience.data.technologies.length > 0 && (
-              <ul class="tech mono" role="list">
-                {experience.data.technologies.map((tech) => (
-                  <li>{tech}</li>
+            {experience.data.compact ? (
+              <p class="missions-inline text-2">{experience.data.missions.join(' · ')}</p>
+            ) : (
+              <ul class="missions" role="list">
+                {experience.data.missions.map((mission) => (
+                  <li>{mission}</li>
                 ))}
               </ul>
             )}
+            {!experience.data.compact &&
+              experience.data.technologies &&
+              experience.data.technologies.length > 0 && (
+                <ul class="tech mono" role="list">
+                  {experience.data.technologies.map((tech) => (
+                    <li>{tech}</li>
+                  ))}
+                </ul>
+              )}
             {experience.data.projects && experience.data.projects.length > 0 && (
               <p class="related mono">
                 {t.experiences.relatedProjects} :
@@ -142,6 +148,25 @@ function formatPeriod(start: Date, end: Date | null): string {
 
   .missions li::marker {
     color: var(--accent);
+  }
+
+  /* Expériences anciennes : entrée condensée pour garder le focus sur le récent */
+  .entry.compact {
+    padding-block: var(--space-l);
+  }
+
+  .entry.compact .entry-body h2 {
+    font-size: var(--step-1);
+  }
+
+  .entry.compact .company {
+    display: inline;
+    margin-left: var(--space-xs);
+    font-size: var(--step-0);
+  }
+
+  .missions-inline {
+    font-size: var(--step--1);
   }
 
   .tech {

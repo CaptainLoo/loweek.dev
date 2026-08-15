@@ -2,10 +2,22 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "portfolio-dev",
+      "name": "portfolio",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["dev"],
       "port": 4321
+    },
+    {
+      "name": "gta-nexus",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd /Users/loweek/RiftboundGTA && npm run dev"],
+      "port": 3000
+    },
+    {
+      "name": "product-tool",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd '/Users/loweek/Product Creation' && PORT=3005 npm start"],
+      "port": 3005
     }
   ]
 }

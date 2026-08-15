@@ -22,20 +22,20 @@ date: 2024-06-01
 order: 3
 ---
 
-## The starting point
+## A price gap as the entry point
 
 The TCG market is booming, but lasting price gaps exist between European,
 American and Asian markets. I built an import business to leverage them, with
 one constraint: run everything solo, alongside a full-time job.
 
-## What I built
+## A complete chain, solo
 
 A complete chain: product sourcing and import, stock and margin tracking in
 spreadsheets, then sales across several channels, including live selling on
 Whatnot with an OBS setup. Each live stream is both consultative selling and
 community building.
 
-## What it changes
+## The takeaway
 
 Over 1,300 sales and 1,000 followers in a year of activity. And a full-scale
 proof: I can run a commerce operation end to end, from supplier to final

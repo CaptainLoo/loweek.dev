@@ -2,9 +2,9 @@
 title: Customer service automation
 category: pro
 context: >-
-  At Banana Games & Hobby, customer messages and operational events came
-  through several separate channels: hard to track, gut-feel prioritization,
-  scattered replies.
+  At Banana Games & Hobby, customer requests came through five separate
+  channels: email, Gmail, Shopify Inbox, Instagram and Discord. About ten
+  messages per channel every day, with no dedicated support person.
 role: End-to-end design and rollout of the workflow
 technologies:
   - APIs
@@ -12,32 +12,50 @@ technologies:
   - AI agent
   - Slack
 outcome: >-
-  A single work queue in Slack: simpler triage, better visibility on requests,
-  fewer tool switches, with human oversight maintained.
+  Around 50 messages a day centralized into a single Slack queue, handled
+  without a dedicated role: considerable time saved and response time
+  drastically reduced, with human oversight maintained.
 summary: >-
-  APIs + Shopify Flow + AI agent + Slack: every customer channel centralized
-  into one work queue.
+  Five customer channels centralized through APIs, Shopify Flow and an AI
+  agent into one Slack queue: ~50 messages/day handled with no dedicated role.
 cover: ../../../assets/covers/automatisation-service-client.svg
 confidential: false
 date: 2026-03-01
 order: 1
 ---
 
-## The starting point
+## Five inboxes, zero visibility
 
-A high-volume e-commerce store receives requests from everywhere: emails, sales
-channels, order events, delivery incidents. Each source had its own tool, its
-own tab, its own delay. Sorting consumed team time and urgent requests were not
-always seen first.
+A high-volume TCG store gets requests wherever its customers live: the
+website email, a Gmail inbox, Shopify Inbox, Instagram DMs and the community
+Discord server. About ten messages per channel per day, fifty in total — with
+no one dedicated to customer service. Each channel had its own tab, its own
+misses, its own delay. Urgent cases (a blocked order, a preorder to modify)
+waited behind general questions.
 
-## What I built
+## The circuit
 
-A workflow that connects the sources together: APIs and Shopify Flow capture
-messages and events, an AI agent processes or structures them, then everything
-lands in a centralized Slack channel readable by the whole team.
+![Workflow diagram: five channels captured by APIs and Shopify Flow, structured by an AI agent, centralized into a single Slack queue with human oversight](../../../assets/diagrams/workflow-service-client-en.svg)
 
-## What it changes
+API connections and Shopify Flow capture every message and every order event
+at the source. An AI agent sorts and structures them: who is writing, on which
+channel, about which order, with what level of urgency. Everything lands in a
+single Slack channel, readable by the whole team, where they already work.
 
-- one shared work queue instead of five open tools;
-- simpler triage and real visibility on requests;
-- AI prepares the work, humans keep oversight and decisions.
+## The choices that matter
+
+- **Slack over a paid helpdesk.** The team already lived in Slack; adding a
+  ticketing tool would have moved the problem (one more channel) and added a
+  subscription. The single queue reuses what exists.
+- **AI prepares, humans decide.** The agent structures and prioritizes, but no
+  reply leaves without human validation. With a community of enthusiasts, tone
+  matters as much as the answer.
+- **Order events treated like messages.** A refund or a late delivery enters
+  the same queue as a DM: the full context sits in one place at the moment of
+  replying.
+
+## The result
+
+About fifty messages a day are handled without a dedicated support role.
+Manual triage is gone, response time dropped drastically, and no request gets
+lost in a forgotten tab anymore.

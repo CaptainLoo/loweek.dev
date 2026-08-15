@@ -41,6 +41,7 @@ const experiences = defineCollection({
       start: z.coerce.date(),
       end: z.coerce.date().nullable(),
       missions: z.array(z.string().min(1)).min(1),
+      compact: z.boolean().default(false),
       technologies: z.array(z.string()).optional(),
       projects: z.array(reference('projects')).optional(),
     })
@@ -62,6 +63,7 @@ const profile = defineCollection({
         linkedin: z.string().url(),
         github: z.string().url(),
       }),
+      about: z.array(z.string().min(1)).optional(),
       stats: z
         .array(z.object({ value: z.string().min(1), label: z.string().min(1) }))
         .max(4)

@@ -8,3 +8,5 @@ missions:
   - 'Customer sales and advice, store management'
 technologies:
   - Diagnostic tools
+
+compact: true

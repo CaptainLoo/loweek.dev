@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import { getProjects, splitId } from '../../../scripts/content';
+import { getProfile, getProjects, splitId } from '../../../scripts/content';
 import { locales, localePath, useTranslations, type Locale } from '../../../scripts/i18n';
 
 export async function getStaticPaths() {
@@ -20,6 +20,7 @@ const locale = Astro.params.locale as Locale;
 const { project } = Astro.props;
 const t = useTranslations(locale);
 const { Content } = await render(project);
+const profile = (await getProfile(locale)).data;
 
 const projects = await getProjects(locale);
 const index = projects.findIndex((p) => p.id === project.id);
@@ -110,6 +111,16 @@ const facets = [
         )
       }
     </div>
+
+    <aside class="study-cta" data-reveal>
+      <p class="study-cta-title">{t.studyCta.title}</p>
+      <div class="study-cta-links">
+        <a class="pill primary" href={`mailto:${profile.contacts.email}`}>{t.studyCta.email}</a>
+        <a class="pill" href={profile.contacts.linkedin} target="_blank" rel="noopener">
+          {t.studyCta.linkedin}
+        </a>
+      </div>
+    </aside>
 
     <nav class="study-nav" aria-label={t.projects.title}>
       {
@@ -249,6 +260,29 @@ const facets = [
     display: grid;
     gap: var(--space-l);
     margin-top: var(--space-xl);
+  }
+
+  .study-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-l);
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding-block: var(--space-2xl);
+  }
+
+  .study-cta-title {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    max-width: 24ch;
+  }
+
+  .study-cta-links {
+    display: flex;
+    gap: var(--space-s);
   }
 
   .study-nav {

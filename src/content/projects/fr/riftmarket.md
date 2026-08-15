@@ -13,34 +13,53 @@ technologies:
   - Stripe Connect
   - Tailwind CSS
 outcome: >-
-  Un MVP fonctionnel de place de marché : catalogue synchronisé par API,
-  annonces avec photos, paniers par vendeur et paiements Stripe Connect avec
-  commission de plateforme.
+  Une place de marché en production sur riftmarket.ca : catalogue synchronisé
+  par API, annonces avec photos, paniers par vendeur et paiements Stripe
+  Connect avec commission de plateforme.
 summary: >-
-  Place de marché canadienne pour les cartes Riftbound à l'unité : catalogue,
-  annonces, paiements multi-vendeurs Stripe Connect.
-cover: ../../../assets/covers/riftmarket.svg
+  Place de marché canadienne pour les cartes Riftbound à l'unité, en
+  production : catalogue, annonces, paiements multi-vendeurs Stripe Connect.
+cover: ../../../assets/shots/riftmarket-home.png
+gallery:
+  - ../../../assets/shots/riftmarket-cards.png
+links:
+  demo: https://riftmarket.ca
 confidential: false
 date: 2026-05-01
 order: 1
 ---
 
-## Le point de départ
+## Un marché qui n'existait pas
 
 Riftbound décolle, mais acheter une carte précise au Canada relevait du
 parcours du combattant : plateformes américaines ou européennes, frais de
-change, douane. Il manquait une place de marché locale.
+change, douane. Vendre était pire — aucun canal local structuré. J'ai construit
+la place qui manquait : **prix en dollars canadiens, communauté enracinée à
+Toronto**.
 
-## Ce que j'ai construit
+## Construire une place de marché, pas un catalogue
 
-Une plateforme complète : authentification, catalogue de cartes synchronisé
-automatiquement depuis une API de référence, annonces des vendeurs avec photos,
-paniers séparés par vendeur et paiement par Stripe Connect, qui répartit les
-fonds entre vendeurs et prélève la commission de la plateforme. Outils
-d'administration inclus.
+La difficulté d'une marketplace n'est pas d'afficher des cartes, c'est de
+faire circuler l'argent proprement entre inconnus :
 
-## Ce que ça change
+- **Stripe Connect** répartit chaque paiement entre les vendeurs concernés et
+  prélève la commission de la plateforme — pas d'argent qui transite par un
+  compte personnel, conformité gérée par Stripe.
+- **Paniers par vendeur** : un acheteur qui commande chez trois vendeurs crée
+  trois transactions distinctes, chacune avec son expédition.
+- **Row Level Security** (Supabase) : chaque vendeur ne peut lire et modifier
+  que ses propres annonces, garanti au niveau de la base elle-même.
 
-Les joueurs canadiens achètent et vendent localement, en dollars canadiens.
-Côté pratique, le projet démontre la conception d'un produit transactionnel
-complet : données, paiements, conformité multi-vendeurs.
+## Le catalogue qui se remplit tout seul
+
+Référencer des milliers de cartes à la main aurait tué le projet. Le catalogue
+se synchronise automatiquement depuis une API de référence (Riftcodex) : les
+nouveaux sets apparaissent sans saisie, les vendeurs n'ont qu'à créer leurs
+annonces dessus, photos à l'appui.
+
+## En production
+
+Le site tourne sur [riftmarket.ca](https://riftmarket.ca) avec ses premiers
+vendeurs et ses premières transactions. Version après version (V1.2
+aujourd'hui), il évolue au rythme des retours de la communauté — le même
+réflexe qu'en ops : livrer, mesurer, corriger.

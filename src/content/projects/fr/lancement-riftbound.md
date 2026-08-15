@@ -21,20 +21,20 @@ date: 2026-01-15
 order: 3
 ---
 
-## Le point de départ
+## Le pari
 
 Un nouveau TCG arrive sur le marché : fenêtre d'opportunité courte, demande
 incertaine, allocations limitées chez les distributeurs. La boutique fixe un
 objectif prudent de 60 000 $ sur l'année.
 
-## Ce que j'ai fait
+## Construire le canal
 
 Le canal complet : négociation des allocations avec les distributeurs,
 construction du catalogue et des précommandes, calibrage des prix et des stocks,
 lancement synchronisé en boutique et en ligne, puis pilotage hebdomadaire par
 les indicateurs de vente.
 
-## Ce que ça change
+## Le verdict des chiffres
 
 Le pari est devenu une gamme phare : 140 000 $ en six mois, soit plus du double
 de l'objectif annuel, et une position établie sur un jeu en pleine croissance.

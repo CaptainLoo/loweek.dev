@@ -21,19 +21,19 @@ date: 2026-01-15
 order: 3
 ---
 
-## The starting point
+## The bet
 
 A new TCG hits the market: short window of opportunity, uncertain demand,
 limited allocations from distributors. The store set a cautious target of
 $60,000 for the year.
 
-## What I did
+## Building the channel
 
 The full channel: negotiating allocations with distributors, building the
 catalog and preorders, calibrating prices and stock, launching in-store and
 online simultaneously, then steering weekly through sales indicators.
 
-## What it changes
+## The numbers' verdict
 
 The bet became a flagship line: $140,000 in six months, more than double the
 annual target, and an established position on a fast-growing game.

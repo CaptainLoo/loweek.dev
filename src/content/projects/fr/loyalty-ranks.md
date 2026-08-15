@@ -22,19 +22,19 @@ date: 2026-06-01
 order: 4
 ---
 
-## Le point de départ
+## Un abonnement de trop
 
 La boutique utilisait un service de fidélité SaaS dont l'abonnement pesait sur les
 marges, pour un besoin finalement simple : récompenser les clients réguliers par
 des rangs et des remises.
 
-## Ce que j'ai construit
+## Reprendre le programme en interne
 
 Une application Shopify interne : chaque client progresse dans des rangs de
 fidélité selon son historique d'achats, et chaque rang débloque automatiquement
 des remises à la caisse.
 
-## Ce que ça change
+## Ce que la boutique y gagne
 
 Le programme appartient à la boutique : plus d'abonnement, des règles ajustables
 librement, et une expérience intégrée au tunnel d'achat existant.

@@ -23,18 +23,18 @@ date: 2026-08-15
 order: 4
 ---
 
-## Le point de départ
+## Un site jugé deux fois
 
 Un portfolio se juge deux fois : sur ce qu'il montre, et sur la façon dont il est
 fait. J'ai voulu que les deux racontent la même histoire.
 
-## Ce que j'ai construit
+## La méthode avant le pixel
 
 Un site statique bilingue FR/EN où tout le contenu vit dans des fichiers validés
 par des schémas : ajouter un projet, c'est ajouter un fichier. Le design et les
 animations de scroll sont écrits à la main, sans framework CSS.
 
-## Ce que ça change
+## Ce que ce site prouve
 
 Chaque décision du projet est traçable, de la spécification initiale aux tests
 d'accessibilité. Le site lui-même sert de preuve de méthode.

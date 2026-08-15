@@ -8,3 +8,5 @@ missions:
   - 'Animation et encadrement de l’équipe d’accueil et de game masters'
 technologies:
   - Outils de réservation
+
+compact: true

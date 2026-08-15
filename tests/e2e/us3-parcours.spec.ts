@@ -15,7 +15,10 @@ for (const locale of locales) {
         await expect(entry.locator('h2')).toBeVisible();
         await expect(entry.locator('.company')).toBeVisible();
         await expect(entry.locator('.period')).toBeVisible();
-        expect(await entry.locator('.missions li').count()).toBeGreaterThanOrEqual(1);
+        // Missions : liste à puces, ou format condensé pour les anciennes expériences
+        const missionItems = await entry.locator('.missions li').count();
+        const missionsInline = await entry.locator('.missions-inline').count();
+        expect(missionItems + missionsInline).toBeGreaterThanOrEqual(1);
       }
       // La première entrée est le poste actuel (période "Aujourd'hui"/"Present")
       await expect(entries.first().locator('.period')).toContainText(

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" font-family="ui-monospace, 'Geist Mono', monospace">
+  <rect width="1600" height="760" fill="#16181d"/>
+
+  <!-- Sources -->
+  <text x="90" y="70" fill="#8a8f9c" font-size="22" letter-spacing="2">BEFORE · 5 SEPARATE CHANNELS</text>
+  <g fill="none" stroke="#3a3e4a" stroke-width="2.5">
+    <rect x="90" y="110" width="270" height="86"/>
+    <rect x="90" y="226" width="270" height="86"/>
+    <rect x="90" y="342" width="270" height="86"/>
+    <rect x="90" y="458" width="270" height="86"/>
+    <rect x="90" y="574" width="270" height="86"/>
+  </g>
+  <g fill="#edeef0" font-size="26">
+    <text x="120" y="163">E-mail</text>
+    <text x="120" y="279">Gmail</text>
+    <text x="120" y="395">Shopify Inbox</text>
+    <text x="120" y="511">Instagram</text>
+    <text x="120" y="627">Discord</text>
+  </g>
+
+  <!-- Flux vers le collecteur -->
+  <g stroke="#c6f24e" stroke-width="2.5" fill="none">
+    <path d="M360 153 C 480 153 500 320 620 360"/>
+    <path d="M360 269 C 470 269 500 340 620 372"/>
+    <path d="M360 385 H 620"/>
+    <path d="M360 501 C 470 501 500 420 620 394"/>
+    <path d="M360 617 C 480 617 500 440 620 406"/>
+  </g>
+
+  <!-- Collecteur API + Flow -->
+  <rect x="620" y="300" width="300" height="170" fill="none" stroke="#c6f24e" stroke-width="2.5"/>
+  <text x="660" y="368" fill="#edeef0" font-size="26">API +</text>
+  <text x="660" y="404" fill="#edeef0" font-size="26">Shopify Flow</text>
+  <text x="660" y="444" fill="#8a8f9c" font-size="20">captures and routes</text>
+
+  <path d="M920 385 H 1010" stroke="#c6f24e" stroke-width="2.5"/>
+
+  <!-- AI agent -->
+  <circle cx="1090" cy="385" r="80" fill="none" stroke="#c6f24e" stroke-width="2.5"/>
+  <text x="1090" y="378" fill="#edeef0" font-size="26" text-anchor="middle">AI agent</text>
+  <text x="1090" y="410" fill="#8a8f9c" font-size="20" text-anchor="middle">sorts, structures</text>
+
+  <path d="M1170 385 H 1260" stroke="#c6f24e" stroke-width="2.5"/>
+
+  <!-- Slack -->
+  <rect x="1260" y="300" width="250" height="170" fill="#c6f24e"/>
+  <text x="1285" y="368" fill="#101114" font-size="26" font-weight="bold">Slack</text>
+  <text x="1285" y="404" fill="#101114" font-size="22">one queue</text>
+  <text x="1285" y="436" fill="#101114" font-size="22">for the team</text>
+
+  <!-- Supervision -->
+  <path d="M1385 470 V 560" stroke="#3a3e4a" stroke-width="2.5" stroke-dasharray="8 8"/>
+  <text x="1385" y="600" fill="#8a8f9c" font-size="22" text-anchor="middle">human oversight</text>
+  <text x="1385" y="630" fill="#8a8f9c" font-size="22" text-anchor="middle">on every decision</text>
+
+  <text x="620" y="70" fill="#8a8f9c" font-size="22" letter-spacing="2">AFTER · A SINGLE WORK QUEUE</text>
+  <text x="620" y="700" fill="#c6f24e" font-size="24">≈ 50 messages / day centralized, with no dedicated support person</text>
+</svg>

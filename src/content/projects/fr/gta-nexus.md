@@ -3,7 +3,8 @@ title: GTA Nexus
 category: perso
 context: >-
   La communauté Riftbound du Grand Toronto n'avait aucun point de ralliement :
-  événements dispersés entre boutiques, guides introuvables, joueurs isolés.
+  événements dispersés entre des dizaines de boutiques, guides introuvables,
+  joueurs isolés.
 role: Conception, développement et animation du site communautaire
 technologies:
   - React
@@ -11,33 +12,49 @@ technologies:
   - Leaflet
   - Node.js
 outcome: >-
-  Un hub communautaire avec carte interactive des boutiques et événements de la
-  région, guides pour débuter et articles, alimenté par un pipeline de contenu
-  automatisé.
+  Un hub communautaire qui référence plus de 800 événements dans 89 boutiques
+  sur 5 régions du Grand Toronto : calendrier, liste et carte interactive,
+  guides pour débuter, alimenté par un pipeline de contenu automatisé.
 summary: >-
-  Hub communautaire Riftbound du Grand Toronto : carte interactive des
-  événements, guides et articles.
-cover: ../../../assets/covers/gta-nexus.svg
+  Hub communautaire Riftbound du Grand Toronto : 800+ événements, 89
+  boutiques, calendrier et carte interactive, guides et articles.
+cover: ../../../assets/shots/gta-nexus-home.png
+gallery:
+  - ../../../assets/shots/gta-nexus-events.png
 confidential: false
 date: 2026-06-01
 order: 2
 ---
 
-## Le point de départ
+## 89 boutiques qui annoncent chacune dans leur coin
 
 Un TCG vit par sa communauté locale. Autour de Toronto, les tournois Riftbound
-existaient mais restaient invisibles : chaque boutique annonçait dans son coin,
-et les nouveaux joueurs ne savaient ni où jouer ni comment commencer.
+existaient — mais chaque boutique annonçait sur son propre Discord, son
+Instagram ou sa page web. Un nouveau joueur ne savait ni où jouer ce week-end
+ni comment commencer. L'information existait ; elle était juste introuvable.
 
-## Ce que j'ai construit
+## Agréger plutôt que ressaisir
 
-Un site communautaire : carte interactive des boutiques et événements de la
-région (Leaflet), calendrier par type d'événement, guides pour débuter et
-articles. Le catalogue de cartes et les visuels sont récupérés par des scripts
-automatisés, pour que le contenu reste à jour sans travail manuel.
+La valeur du site, c'est l'exhaustivité — et elle ne tient que si elle ne
+demande pas de travail manuel quotidien. Le calendrier référence **plus de 800
+événements dans 89 boutiques**, réparties sur les 5 régions du Grand Toronto
+(Toronto, Peel, York, Durham, Halton). Trois vues pour trois usages :
+calendrier pour planifier, liste pour scanner, **carte Leaflet** pour trouver
+près de chez soi. Filtres par type d'événement (Learn to Play, Nexus Night,
+Rift Tour…), par jour et par boutique.
+
+Le catalogue de cartes et les visuels sont récupérés par des scripts
+automatisés — même logique que mes workflows d'ops : l'humain édite, les
+machines ressaisissent.
+
+## Faire entrer les nouveaux joueurs
+
+Trouver un tournoi ne suffit pas si on n'ose pas y aller. Le site embarque des
+guides pour débuter et des articles réguliers, du premier deck à la première
+soirée en boutique — le chemin complet d'un curieux vers un joueur régulier.
 
 ## Ce que ça change
 
-Les joueurs du Grand Toronto ont un point d'entrée unique : où jouer ce
-week-end, comment débuter, quoi lire. Et les boutiques locales gagnent en
-visibilité auprès des nouveaux joueurs.
+Un point d'entrée unique pour les joueurs du Grand Toronto, et de la
+visibilité gratuite pour 89 boutiques locales — dont celle où je travaille,
+ce qui m'a donné une vue des deux côtés du comptoir.

@@ -23,20 +23,20 @@ date: 2024-06-01
 order: 3
 ---
 
-## Le point de départ
+## Un écart de prix comme point d’entrée
 
 Le marché TCG explose, mais entre les prix européens, américains et asiatiques,
 il existe des écarts durables. J'ai monté une activité d'import pour en tirer
 parti, avec une contrainte : tout gérer seul, en parallèle d'un temps plein.
 
-## Ce que j'ai construit
+## Une chaîne complète, en solo
 
 Une chaîne complète : sourcing et import des produits, gestion du stock et des
 marges sur tableur, puis vente sur plusieurs canaux, dont le live selling sur
 Whatnot avec une régie OBS. Chaque live est à la fois de la vente consultative
 et de l'animation de communauté.
 
-## Ce que ça change
+## Le bilan
 
 Plus de 1 300 ventes et 1 000 abonnés en un an d'activité. Et une preuve
 grandeur nature : je sais faire tourner un commerce de bout en bout, du

@@ -23,18 +23,18 @@ date: 2026-08-15
 order: 4
 ---
 
-## The starting point
+## A site judged twice
 
 A portfolio is judged twice: on what it shows, and on how it is made. I wanted
 both to tell the same story.
 
-## What I built
+## Method before pixels
 
 A bilingual FR/EN static site where all content lives in schema-validated files:
 adding a project means adding a file. The design and scroll animations are
 hand-written, without a CSS framework.
 
-## What it changes
+## What this site proves
 
 Every decision in the project is traceable, from the initial specification to the
 accessibility tests. The site itself is proof of method.
