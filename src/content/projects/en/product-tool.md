@@ -16,7 +16,8 @@ technologies:
 outcome: >-
   An internal tool that industrializes the catalog: guided creation with
   AI-generated descriptions, case stock automatically derived from units via
-  webhooks, restocks at weighted average cost.
+  webhooks, restocks at weighted average cost, and a full preorder module
+  (allocations, holds, FIFO reception).
 summary: >-
   Internal Shopify TCG catalog tool: AI-guided product creation, unit/case
   stock automation, weighted-average-cost restocks.
@@ -46,6 +47,25 @@ last units. Selling a case also decrements the units it contains.
 Three mechanisms defend that rule: a **webhook** recalculates on every order,
 refund or manual stock edit; an **automatic reconciliation** sweeps every 15
 minutes behind missed webhooks; a "Resync all" button to take back control.
+
+## The preorder module
+
+The most recent build — and the most useful feature in a TCG store, where
+every major release is played out in preorders:
+
+- **Allocation as stock**: the quantity confirmed by the distributor becomes
+  the sellable stock. Once the allocation is sold, sales stop by themselves —
+  overselling a preorder becomes impossible.
+- **Impossible to ship too early**: every order containing a preorder line is
+  automatically put on _fulfillment hold_ in Shopify.
+- **FIFO reception**: when stock arrives, received units cover pending orders
+  from oldest to newest; fully covered orders are released, partial receptions
+  wait for the remainder, and any surplus becomes sellable stock.
+- **Automatic release**: once the allocation is fully received, the
+  "PREORDER" suffix and tag disappear from the product — no intervention.
+
+Every step is written to the database before calling Shopify, with a recovery
+sweep: the process survives a crash and can be replayed safely.
 
 ## What else the tool industrializes
 

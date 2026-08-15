@@ -1,10 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
   <rect width="1280" height="800" fill="#16181d"/>
-  <circle cx="320" cy="400" r="180" fill="none" stroke="#c6f24e" stroke-width="3"/>
-  <circle cx="480" cy="400" r="180" fill="none" stroke="#3a3e4a" stroke-width="3"/>
-  <circle cx="640" cy="400" r="180" fill="none" stroke="#c6f24e" stroke-width="3" opacity="0.5"/>
-  <rect x="820" y="250" width="300" height="12" fill="#c6f24e"/>
-  <rect x="820" y="300" width="220" height="12" fill="#3a3e4a"/>
-  <rect x="820" y="350" width="260" height="12" fill="#3a3e4a"/>
-  <rect x="820" y="480" width="120" height="44" rx="22" fill="#c6f24e"/>
+
+  <!-- Podium de rangs -->
+  <g stroke="#3a3e4a" stroke-width="3" fill="none">
+    <rect x="160" y="480" width="220" height="200"/>
+    <rect x="410" y="380" width="220" height="300"/>
+  </g>
+  <rect x="660" y="260" width="220" height="420" fill="#c6f24e"/>
+
+  <!-- Étoiles de rang (1, 2, 3) -->
+  <g fill="#3a3e4a">
+    <path d="M270 540 l10 22 24 3 -17 17 4 24 -21 -11 -21 11 4 -24 -17 -17 24 -3 z"/>
+  </g>
+  <g fill="#edeef0">
+    <path d="M478 440 l10 22 24 3 -17 17 4 24 -21 -11 -21 11 4 -24 -17 -17 24 -3 z"/>
+    <path d="M562 440 l10 22 24 3 -17 17 4 24 -21 -11 -21 11 4 -24 -17 -17 24 -3 z"/>
+  </g>
+  <!-- Couronne sur le rang le plus haut -->
+  <g fill="#101114">
+    <path d="M720 330 l18 -44 32 34 32 -34 18 44 z"/>
+    <rect x="720" y="336" width="100" height="16"/>
+  </g>
+  <!-- % de remise sur le bloc lime -->
+  <g stroke="#101114" stroke-width="9" fill="none">
+    <path d="M735 480 l90 -90"/>
+    <circle cx="745" cy="400" r="16"/>
+    <circle cx="815" cy="470" r="16"/>
+  </g>
+
+  <!-- Progression client : avatars vers le haut -->
+  <g stroke="#3a3e4a" stroke-width="3" fill="none">
+    <circle cx="1020" cy="620" r="30"/>
+    <path d="M990 690 a30 30 0 0 1 60 0"/>
+  </g>
+  <g stroke="#edeef0" stroke-width="3" fill="none">
+    <circle cx="1080" cy="470" r="30"/>
+    <path d="M1050 540 a30 30 0 0 1 60 0"/>
+  </g>
+  <g stroke="#c6f24e" stroke-width="3" fill="none">
+    <circle cx="1140" cy="320" r="30"/>
+    <path d="M1110 390 a30 30 0 0 1 60 0"/>
+  </g>
+  <path d="M1035 575 L 1065 515 M1095 425 L 1125 365" stroke="#3a3e4a" stroke-width="3" stroke-dasharray="8 8"/>
 </svg>

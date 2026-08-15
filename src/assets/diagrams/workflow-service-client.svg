@@ -1,58 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" font-family="ui-monospace, 'Geist Mono', monospace">
-  <rect width="1600" height="760" fill="#16181d"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="ui-monospace, 'Geist Mono', monospace">
+  <rect width="1600" height="900" fill="#16181d"/>
 
-  <!-- Sources -->
-  <text x="90" y="70" fill="#8a8f9c" font-size="22" letter-spacing="2">AVANT · 5 CANAUX SÉPARÉS</text>
+  <!-- Titres de zones, chacun au-dessus de sa zone -->
+  <text x="100" y="90" fill="#8a8f9c" font-size="24" letter-spacing="3">5 CANAUX</text>
+  <text x="1250" y="90" fill="#c6f24e" font-size="24" letter-spacing="3">1 FILE</text>
+
+  <!-- Canaux : icône + libellé, boîtes régulières -->
   <g fill="none" stroke="#3a3e4a" stroke-width="2.5">
-    <rect x="90" y="110" width="270" height="86"/>
-    <rect x="90" y="226" width="270" height="86"/>
-    <rect x="90" y="342" width="270" height="86"/>
-    <rect x="90" y="458" width="270" height="86"/>
-    <rect x="90" y="574" width="270" height="86"/>
-  </g>
-  <g fill="#edeef0" font-size="26">
-    <text x="120" y="163">E-mail</text>
-    <text x="120" y="279">Gmail</text>
-    <text x="120" y="395">Shopify Inbox</text>
-    <text x="120" y="511">Instagram</text>
-    <text x="120" y="627">Discord</text>
+    <rect x="100" y="130" width="320" height="96" rx="8"/>
+    <rect x="100" y="256" width="320" height="96" rx="8"/>
+    <rect x="100" y="382" width="320" height="96" rx="8"/>
+    <rect x="100" y="508" width="320" height="96" rx="8"/>
+    <rect x="100" y="634" width="320" height="96" rx="8"/>
   </g>
 
-  <!-- Flux vers le collecteur -->
+  <!-- Icône enveloppe (E-mail) -->
+  <g stroke="#edeef0" stroke-width="2.5" fill="none">
+    <rect x="132" y="160" width="40" height="30" rx="4"/>
+    <path d="M132 165 l20 15 20 -15"/>
+  </g>
+  <text x="200" y="187" fill="#edeef0" font-size="27">E-mail</text>
+
+  <!-- Icône Gmail (enveloppe à plis en M) -->
+  <g stroke="#edeef0" stroke-width="2.5" fill="none">
+    <rect x="132" y="286" width="40" height="30" rx="4"/>
+    <path d="M132 289 l20 18 20 -18M132 316 l14 -12M172 316 l-14 -12"/>
+  </g>
+  <text x="200" y="313" fill="#edeef0" font-size="27">Gmail</text>
+
+  <!-- Icône Shopify (sac) -->
+  <g stroke="#edeef0" stroke-width="2.5" fill="none">
+    <path d="M136 425 h32 l5 40 h-42 z"/>
+    <path d="M144 425 a8 8 0 0 1 16 0"/>
+  </g>
+  <text x="200" y="439" fill="#edeef0" font-size="27">Shopify Inbox</text>
+
+  <!-- Icône Instagram -->
+  <g stroke="#edeef0" stroke-width="2.5" fill="none">
+    <rect x="134" y="536" width="38" height="38" rx="10"/>
+    <circle cx="153" cy="555" r="9"/>
+    <circle cx="165" cy="544" r="2.4" fill="#edeef0" stroke="none"/>
+  </g>
+  <text x="200" y="565" fill="#edeef0" font-size="27">Instagram</text>
+
+  <!-- Icône Discord (manette stylisée) -->
+  <g stroke="#edeef0" stroke-width="2.5" fill="none">
+    <path d="M138 690 q15 -14 30 0 q10 12 4 26 q-4 8 -12 4 l-3 -6 q-8 3 -8 3 t-8 -3 l-3 6 q-8 4 -12 -4 q-6 -14 4 -26 z" transform="translate(4,-13)"/>
+    <circle cx="147" cy="691" r="2.6" fill="#edeef0" stroke="none"/>
+    <circle cx="165" cy="691" r="2.6" fill="#edeef0" stroke="none"/>
+  </g>
+  <text x="200" y="691" fill="#edeef0" font-size="27">Discord</text>
+
+  <!-- Convergence vers le collecteur -->
   <g stroke="#c6f24e" stroke-width="2.5" fill="none">
-    <path d="M360 153 C 480 153 500 320 620 360"/>
-    <path d="M360 269 C 470 269 500 340 620 372"/>
-    <path d="M360 385 H 620"/>
-    <path d="M360 501 C 470 501 500 420 620 394"/>
-    <path d="M360 617 C 480 617 500 440 620 406"/>
+    <path d="M420 178 C 560 178 580 380 660 415"/>
+    <path d="M420 304 C 550 304 580 395 660 425"/>
+    <path d="M420 430 H 660"/>
+    <path d="M420 556 C 550 556 580 465 660 445"/>
+    <path d="M420 682 C 560 682 580 480 660 455"/>
   </g>
 
-  <!-- Collecteur API + Flow -->
-  <rect x="620" y="300" width="300" height="170" fill="none" stroke="#c6f24e" stroke-width="2.5"/>
-  <text x="660" y="368" fill="#edeef0" font-size="26">API +</text>
-  <text x="660" y="404" fill="#edeef0" font-size="26">Shopify Flow</text>
-  <text x="660" y="444" fill="#8a8f9c" font-size="20">capte et route</text>
+  <!-- Collecteur -->
+  <rect x="660" y="350" width="310" height="160" rx="8" fill="none" stroke="#c6f24e" stroke-width="2.5"/>
+  <text x="815" y="422" fill="#edeef0" font-size="24" text-anchor="middle">API + Shopify Flow</text>
+  <text x="815" y="458" fill="#8a8f9c" font-size="19" text-anchor="middle">capte chaque message</text>
 
-  <path d="M920 385 H 1010" stroke="#c6f24e" stroke-width="2.5"/>
+  <path d="M970 430 H 1050" stroke="#c6f24e" stroke-width="2.5"/>
+  <path d="M1050 430 l -12 -8 m 12 8 l -12 8" stroke="#c6f24e" stroke-width="2.5" fill="none"/>
 
   <!-- Agent IA -->
-  <circle cx="1090" cy="385" r="80" fill="none" stroke="#c6f24e" stroke-width="2.5"/>
-  <text x="1090" y="378" fill="#edeef0" font-size="26" text-anchor="middle">Agent IA</text>
-  <text x="1090" y="410" fill="#8a8f9c" font-size="20" text-anchor="middle">trie, structure</text>
+  <circle cx="1140" cy="430" r="86" fill="none" stroke="#c6f24e" stroke-width="2.5"/>
+  <text x="1140" y="424" fill="#edeef0" font-size="24" text-anchor="middle">Agent IA</text>
+  <text x="1140" y="456" fill="#8a8f9c" font-size="17" text-anchor="middle">trie, structure</text>
 
-  <path d="M1170 385 H 1260" stroke="#c6f24e" stroke-width="2.5"/>
+  <path d="M1226 430 H 1300" stroke="#c6f24e" stroke-width="2.5"/>
+  <path d="M1300 430 l -12 -8 m 12 8 l -12 8" stroke="#c6f24e" stroke-width="2.5" fill="none"/>
 
   <!-- Slack -->
-  <rect x="1260" y="300" width="250" height="170" fill="#c6f24e"/>
-  <text x="1285" y="368" fill="#101114" font-size="26" font-weight="bold">Slack</text>
-  <text x="1285" y="404" fill="#101114" font-size="22">1 file unique</text>
-  <text x="1285" y="436" fill="#101114" font-size="22">pour l'équipe</text>
+  <rect x="1300" y="340" width="210" height="180" rx="8" fill="#c6f24e"/>
+  <g stroke="#101114" stroke-width="7" stroke-linecap="round">
+    <path d="M1348 388 v28 M1370 380 v28"/>
+    <path d="M1341 398 h28 M1349 418 h28"/>
+  </g>
+  <text x="1338" y="470" fill="#101114" font-size="28" font-weight="bold">Slack</text>
+  <text x="1338" y="500" fill="#101114" font-size="21">file d'équipe</text>
 
   <!-- Supervision -->
-  <path d="M1385 470 V 560" stroke="#3a3e4a" stroke-width="2.5" stroke-dasharray="8 8"/>
-  <text x="1385" y="600" fill="#8a8f9c" font-size="22" text-anchor="middle">supervision humaine</text>
-  <text x="1385" y="630" fill="#8a8f9c" font-size="22" text-anchor="middle">à chaque décision</text>
+  <path d="M1405 520 V 590" stroke="#3a3e4a" stroke-width="2.5" stroke-dasharray="8 8"/>
+  <text x="1405" y="628" fill="#8a8f9c" font-size="22" text-anchor="middle">supervision humaine</text>
 
-  <text x="620" y="70" fill="#8a8f9c" font-size="22" letter-spacing="2">APRÈS · UNE SEULE FILE DE TRAITEMENT</text>
-  <text x="620" y="700" fill="#c6f24e" font-size="24">≈ 50 messages / jour centralisés, sans personne dédiée au service client</text>
+  <!-- Métrique, isolée en bas avec de l'air -->
+  <text x="100" y="830" fill="#c6f24e" font-size="26">≈ 50 messages / jour · 0 poste dédié · délai de réponse en chute</text>
 </svg>

@@ -33,6 +33,18 @@ The full channel: negotiating allocations with distributors, building the
 catalog and preorders, calibrating prices and stock, launching in-store and
 online simultaneously, then steering weekly through sales indicators.
 
+## The strategy: tournaments as leverage
+
+On a young TCG, the real bottleneck is not demand — it is **allocations**: the
+quantities the publisher grants each store. Rather than waiting our turn, we
+invested in the field the publisher actually watches: **organized play**.
+More in-store tournaments, entry formats for new players, regular events that
+build a loyal local community.
+
+A store that makes people _play_ is worth more to a publisher than a store
+that only sells: it is the one growing the player base. That visibility
+converted into growing allocations — and every extra allocation into revenue.
+
 ## The numbers' verdict
 
 The bet became a flagship line: $140,000 in six months, more than double the

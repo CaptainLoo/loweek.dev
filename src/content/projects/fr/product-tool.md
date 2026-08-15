@@ -16,7 +16,8 @@ technologies:
 outcome: >-
   Un outil interne qui industrialise le catalogue : création guidée avec
   descriptions générées par IA, stock des caisses dérivé automatiquement des
-  unités par webhooks, réassorts à coût moyen pondéré.
+  unités par webhooks, réassorts à coût moyen pondéré, et un module
+  précommandes complet (allocations, holds, réception FIFO).
 summary: >-
   Outil interne de gestion du catalogue TCG Shopify : création guidée par IA,
   automatisation stock unité/caisse, réassorts au coût moyen pondéré.
@@ -49,6 +50,26 @@ Trois mécanismes défendent cette règle : un **webhook** recalcule à chaque
 commande, remboursement ou modification manuelle ; une **réconciliation
 automatique** repasse toutes les 15 minutes derrière les webhooks manqués ;
 un bouton « Resync all » pour reprendre la main.
+
+## Le module précommandes
+
+Le chantier le plus récent — et la fonctionnalité la plus utile en boutique
+TCG, où chaque sortie majeure se joue en précommande :
+
+- **L'allocation comme stock** : la quantité confirmée par le distributeur
+  devient le stock vendable. Une fois l'allocation vendue, la vente s'arrête
+  toute seule — la survente d'une précommande devient impossible.
+- **Impossible d'expédier trop tôt** : chaque commande contenant une
+  précommande est mise en _fulfillment hold_ automatiquement sur Shopify.
+- **Réception FIFO** : à l'arrivée du stock, les unités reçues couvrent les
+  commandes en attente de la plus ancienne à la plus récente ; les commandes
+  entièrement couvertes sont libérées, les réceptions partielles attendent le
+  reliquat, le surplus devient du stock vendable.
+- **Release automatique** : quand l'allocation est entièrement reçue, le
+  suffixe « PREORDER » et le tag disparaissent du produit — sans intervention.
+
+Chaque étape est écrite en base avant d'appeler Shopify, avec un balayage de
+reprise : le processus survit à un crash et peut être rejoué sans dégât.
 
 ## Ce que l'outil industrialise d'autre
 

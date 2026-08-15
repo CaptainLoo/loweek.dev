@@ -34,6 +34,20 @@ construction du catalogue et des précommandes, calibrage des prix et des stocks
 lancement synchronisé en boutique et en ligne, puis pilotage hebdomadaire par
 les indicateurs de vente.
 
+## La stratégie : les tournois comme levier
+
+Sur un TCG naissant, le vrai goulot n'est pas la demande — ce sont les
+**allocations** : les quantités que l'éditeur accorde à chaque boutique. Plutôt
+que d'attendre notre tour, nous avons investi le terrain que l'éditeur regarde
+vraiment : le **jeu organisé**. Multiplication des tournois en boutique,
+formats d'initiation pour les nouveaux joueurs, événements réguliers qui
+fidélisent la communauté locale.
+
+Une boutique qui fait _jouer_ est plus précieuse pour un éditeur qu'une
+boutique qui ne fait que vendre : c'est elle qui fait grandir la base de
+joueurs. Cette visibilité s'est convertie en allocations croissantes — et
+chaque allocation supplémentaire, en chiffre d'affaires.
+
 ## Le verdict des chiffres
 
 Le pari est devenu une gamme phare : 140 000 $ en six mois, soit plus du double

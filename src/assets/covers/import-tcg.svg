@@ -1,10 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
   <rect width="1280" height="800" fill="#16181d"/>
-  <rect x="160" y="480" width="200" height="160" fill="none" stroke="#3a3e4a" stroke-width="3"/>
-  <rect x="420" y="400" width="200" height="240" fill="none" stroke="#3a3e4a" stroke-width="3"/>
-  <rect x="680" y="320" width="200" height="320" fill="none" stroke="#c6f24e" stroke-width="3"/>
-  <path d="M180 240 Q 500 120 940 220" stroke="#c6f24e" stroke-width="3" fill="none" stroke-dasharray="16 12"/>
-  <path d="M940 220 l -30 -22 m 30 22 l -36 8" stroke="#c6f24e" stroke-width="3" fill="none"/>
-  <circle cx="1040" cy="480" r="90" fill="none" stroke="#c6f24e" stroke-width="3"/>
-  <circle cx="1040" cy="480" r="8" fill="#c6f24e"/>
+
+  <!-- Trajectoire d'import -->
+  <path d="M110 180 Q 480 60 900 170" stroke="#3a3e4a" stroke-width="3" fill="none" stroke-dasharray="18 14"/>
+  <path d="M900 170 l -34 -18 m 34 18 l -38 6" stroke="#3a3e4a" stroke-width="3" fill="none"/>
+  <!-- avion stylisé -->
+  <g fill="#c6f24e">
+    <path d="M470 96 l 56 14 -56 14 8 -14 z"/>
+  </g>
+
+  <!-- Carton ouvert -->
+  <g stroke="#3a3e4a" stroke-width="3" fill="none">
+    <path d="M180 560 h300 v170 h-300 z"/>
+    <path d="M180 560 l-52 -56 M480 560 l52 -56 M180 560 l40 -40 h220 l40 40"/>
+  </g>
+
+  <!-- Éventail de cartes qui sortent du carton -->
+  <g transform="translate(330 350)">
+    <rect x="-150" y="-10" width="150" height="210" rx="12" fill="#16181d" stroke="#3a3e4a" stroke-width="3" transform="rotate(-18)"/>
+    <rect x="-72" y="-30" width="150" height="210" rx="12" fill="#16181d" stroke="#edeef0" stroke-width="3" transform="rotate(-4)"/>
+    <rect x="10" y="-24" width="150" height="210" rx="12" fill="#16181d" stroke="#c6f24e" stroke-width="3" transform="rotate(11)"/>
+    <!-- dos de la carte lime : motif -->
+    <g transform="rotate(11)">
+      <circle cx="85" cy="70" r="34" fill="none" stroke="#c6f24e" stroke-width="3"/>
+      <path d="M85 36 v68 M51 70 h68" stroke="#c6f24e" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- Écran de live selling -->
+  <g stroke="#3a3e4a" stroke-width="3" fill="none">
+    <rect x="760" y="290" width="380" height="250" rx="14"/>
+    <path d="M900 540 v40 M1000 540 v40 M860 580 h180"/>
+  </g>
+  <!-- pastille live -->
+  <circle cx="800" cy="330" r="9" fill="#c6f24e"/>
+  <rect x="820" y="322" width="70" height="16" rx="8" fill="#3a3e4a"/>
+  <!-- carte présentée à l'écran -->
+  <rect x="900" y="330" width="110" height="160" rx="10" fill="none" stroke="#c6f24e" stroke-width="3"/>
+  <!-- barres d'enchères / chat -->
+  <g fill="#3a3e4a">
+    <rect x="1040" y="350" width="70" height="12" rx="6"/>
+    <rect x="1040" y="378" width="52" height="12" rx="6"/>
+    <rect x="1040" y="406" width="62" height="12" rx="6"/>
+  </g>
+  <rect x="1040" y="434" width="70" height="12" rx="6" fill="#c6f24e"/>
+
+  <!-- Étiquette prix -->
+  <g transform="translate(660 640) rotate(-8)">
+    <path d="M0 0 h130 l40 30 -40 30 h-130 z" fill="none" stroke="#c6f24e" stroke-width="3"/>
+    <circle cx="146" cy="30" r="6" fill="#c6f24e"/>
+    <path d="M28 30 h70" stroke="#c6f24e" stroke-width="3"/>
+  </g>
 </svg>

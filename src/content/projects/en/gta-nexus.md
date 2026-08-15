@@ -45,11 +45,18 @@ list to scan, **Leaflet map** to find something nearby. Filters by event type
 The card catalog and visuals are fetched by automated scripts — the same
 logic as my ops workflows: humans edit, machines re-type.
 
-## Bringing new players in
+## Built to be used, not just browsed
 
-Finding a tournament is not enough if you don't dare to show up. The site
-ships beginner guides and regular articles, from first deck to first store
-night — the full path from curious to regular player.
+Every feature answers a real player reflex:
+
+- **Guides written by certified judges** — not generic summaries: rules and
+  formats explained by the people who referee them, so a new player dares to
+  walk into their first store night.
+- **One-click add to calendar** — every event exports to a personal agenda:
+  found on Saturday, still there on Tuesday.
+- **A direct link to every store** — each event page links to the organizing
+  store's website: registration and practical info without a treasure hunt,
+  and qualified traffic for the store.
 
 ## What it changes
 

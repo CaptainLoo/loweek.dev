@@ -47,11 +47,18 @@ Le catalogue de cartes et les visuels sont récupérés par des scripts
 automatisés — même logique que mes workflows d'ops : l'humain édite, les
 machines ressaisissent.
 
-## Faire entrer les nouveaux joueurs
+## Pensé pour être utilisé, pas juste consulté
 
-Trouver un tournoi ne suffit pas si on n'ose pas y aller. Le site embarque des
-guides pour débuter et des articles réguliers, du premier deck à la première
-soirée en boutique — le chemin complet d'un curieux vers un joueur régulier.
+Chaque fonctionnalité répond à un vrai réflexe de joueur :
+
+- **Des guides rédigés par des juges certifiés** — pas des résumés génériques :
+  les règles et les formats expliqués par ceux qui les arbitrent, pour qu'un
+  nouveau joueur ose pousser la porte de sa première soirée.
+- **Ajout au calendrier en un clic** — chaque événement s'exporte vers son
+  agenda personnel : trouvé le samedi, encore là le mardi.
+- **Le lien direct vers chaque boutique** — la fiche d'un événement renvoie
+  vers le site du magasin organisateur : inscription et infos pratiques sans
+  chasse au trésor, et du trafic qualifié pour la boutique.
 
 ## Ce que ça change
 
