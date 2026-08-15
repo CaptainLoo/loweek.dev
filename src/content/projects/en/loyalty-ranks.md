@@ -16,7 +16,7 @@ outcome: >-
 summary: >-
   Internal rank-based loyalty Shopify app, replacing a third-party service with
   automatic discounts.
-cover: ../../../assets/covers/loyalty-ranks.svg
+cover: ../../../assets/covers/loyalty-ranks.png
 confidential: false
 date: 2026-06-01
 order: 4

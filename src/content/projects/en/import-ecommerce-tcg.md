@@ -16,7 +16,7 @@ outcome: >-
 summary: >-
   Independent TCG import and multichannel sales business: 1,300+ Whatnot sales
   and 1,000 followers.
-cover: ../../../assets/covers/import-tcg.svg
+cover: ../../../assets/covers/import-tcg.png
 confidential: false
 date: 2024-06-01
 order: 3

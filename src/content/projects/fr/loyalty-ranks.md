@@ -16,7 +16,7 @@ outcome: >-
 summary: >-
   App Shopify interne de fidélité par rangs, remplaçant un service tiers par des
   remises automatiques.
-cover: ../../../assets/covers/loyalty-ranks.svg
+cover: ../../../assets/covers/loyalty-ranks.png
 confidential: false
 date: 2026-06-01
 order: 4

@@ -18,7 +18,7 @@ outcome: >-
 summary: >-
   Five customer channels centralized through APIs, Shopify Flow and an AI
   agent into one Slack queue: ~50 messages/day handled with no dedicated role.
-cover: ../../../assets/covers/automatisation-service-client.svg
+cover: ../../../assets/covers/automatisation-service-client.png
 confidential: false
 date: 2026-03-01
 order: 1

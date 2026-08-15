@@ -18,7 +18,7 @@ outcome: >-
 summary: >-
   Cinq canaux clients centralisés par API, Shopify Flow et agent IA dans une
   file Slack unique : ~50 messages/jour traités sans personne dédiée.
-cover: ../../../assets/covers/automatisation-service-client.svg
+cover: ../../../assets/covers/automatisation-service-client.png
 confidential: false
 date: 2026-03-01
 order: 1

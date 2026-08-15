@@ -17,7 +17,7 @@ outcome: >-
 summary: >-
   Activité indépendante d'import et de vente TCG multicanale : 1 300+ ventes
   Whatnot et 1 000 abonnés.
-cover: ../../../assets/covers/import-tcg.svg
+cover: ../../../assets/covers/import-tcg.png
 confidential: false
 date: 2024-06-01
 order: 3
