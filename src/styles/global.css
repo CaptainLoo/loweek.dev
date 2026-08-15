@@ -1,5 +1,6 @@
 @import './tokens.css';
 @import '@fontsource-variable/geist';
+@import '@fontsource-variable/outfit';
 @import '@fontsource-variable/geist-mono';
 
 /* Reset minimal */
@@ -128,6 +129,9 @@ p {
   .line-mask {
     display: block;
     overflow: hidden;
+    /* Réserve pour les diacritiques (Ï, É…) que l'overflow rognerait */
+    padding-top: 0.14em;
+    margin-top: -0.14em;
   }
 
   .line-mask > * {

@@ -44,7 +44,11 @@ const facets = [
       <h1 transition:name={`title-${splitId(project.id).slug}`}>{project.data.title}</h1>
     </header>
 
-    <div class="study-cover" transition:name={`cover-${splitId(project.id).slug}`} data-parallax="24">
+    <div
+      class="study-cover"
+      transition:name={`cover-${splitId(project.id).slug}`}
+      data-parallax="24"
+    >
       <Image
         src={project.data.cover}
         alt=""

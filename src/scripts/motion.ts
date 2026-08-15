@@ -101,6 +101,36 @@ export function initMotion(): void {
     };
   });
 
+  // Scroll-hijack horizontal des projets phares — desktop animé uniquement.
+  // Ailleurs (mobile, reduced-motion, sans JS), la section reste une piste
+  // horizontale native avec scroll-snap.
+  mm.add('(prefers-reduced-motion: no-preference) and (min-width: 768px)', () => {
+    const section = document.querySelector<HTMLElement>('[data-hpan]');
+    const track = document.querySelector<HTMLElement>('[data-hpan-track]');
+    if (!section || !track) return;
+
+    section.classList.add('is-hijacked');
+    const tween = gsap.to(track, {
+      x: () => -(track.scrollWidth - window.innerWidth),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: () => `+=${track.scrollWidth - window.innerWidth}`,
+        pin: true,
+        scrub: 1,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+      section.classList.remove('is-hijacked');
+      gsap.set(track, { clearProps: 'transform' });
+    };
+  });
+
   mm.add('(prefers-reduced-motion: reduce)', () => {
     // Contenu intégralement visible, aucune animation.
     for (const el of document.querySelectorAll<HTMLElement>('[data-reveal]')) {

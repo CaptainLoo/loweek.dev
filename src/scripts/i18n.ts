@@ -14,7 +14,7 @@ type UIDict = {
     pro: { label: string; blurb: string };
     experiences: { label: string; blurb: string };
   };
-  home: { projectsCta: string; experiencesCta: string };
+  home: { projectsCta: string; experiencesCta: string; featured: string };
   projects: {
     title: string;
     intro: string;
@@ -55,7 +55,11 @@ export const ui: Record<Locale, UIDict> = {
         blurb: 'Les postes, les missions et ce qu’ils ont construit.',
       },
     },
-    home: { projectsCta: 'Voir les projets', experiencesCta: 'Voir le parcours' },
+    home: {
+      projectsCta: 'Voir les projets',
+      experiencesCta: 'Voir le parcours',
+      featured: 'Projets phares',
+    },
     projects: {
       title: 'Projets',
       intro: 'Sélection de réalisations, personnelles et professionnelles.',
@@ -114,7 +118,11 @@ export const ui: Record<Locale, UIDict> = {
       },
       experiences: { label: 'Experience', blurb: 'The roles, the missions, and what they built.' },
     },
-    home: { projectsCta: 'View projects', experiencesCta: 'View experience' },
+    home: {
+      projectsCta: 'View projects',
+      experiencesCta: 'View experience',
+      featured: 'Selected work',
+    },
     projects: {
       title: 'Projects',
       intro: 'Selected work, personal and professional.',

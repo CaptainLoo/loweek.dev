@@ -19,6 +19,10 @@ const perso = projects.filter((p) => p.data.category === 'perso');
 const pro = projects.filter((p) => p.data.category === 'pro');
 const latestExperience = experiences[0];
 
+const featured = [pro[0], pro[1], perso[0], perso[1]].filter(
+  (p): p is NonNullable<typeof p> => p !== undefined,
+);
+
 const rows = [
   {
     href: localePath(locale, '/projets/#pro'),
@@ -63,6 +67,37 @@ const rows = [
       </section>
     )
   }
+
+  <section class="hpan" data-hpan aria-label={t.home.featured}>
+    <div class="hpan-track" data-hpan-track>
+      <div class="hpan-intro">
+        <h2>{t.home.featured}</h2>
+        <p class="mono text-2">{String(featured.length).padStart(2, '0')}</p>
+      </div>
+      {
+        featured.map((project) => {
+          const slug = project.id.split('/').slice(1).join('/');
+          return (
+            <a class="slide" href={localePath(locale, `/projets/${slug}/`)}>
+              <span class="slide-media">
+                <Image
+                  src={project.data.cover}
+                  alt=""
+                  widths={[640, 1024]}
+                  sizes="(max-width: 767px) 85vw, 55vw"
+                />
+              </span>
+              <span class="slide-body">
+                <span class="slide-cat mono">{t.categories[project.data.category].label}</span>
+                <span class="slide-title">{project.data.title}</span>
+                <span class="slide-summary text-2">{project.data.summary}</span>
+              </span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
 
   <section class="rows container" aria-label={t.nav.projects}>
     {
@@ -126,6 +161,107 @@ const rows = [
   .stat-label {
     font-size: var(--step--1);
     max-width: 18ch;
+  }
+
+  /* Projets phares — piste horizontale.
+     Par défaut (mobile, sans JS, reduced-motion) : défilement horizontal natif
+     avec scroll-snap. En desktop animé, le JS épingle la section et convertit
+     le scroll vertical en translation horizontale (voir motion.ts). */
+  .hpan {
+    border-block: 1px solid var(--line);
+    background: var(--bg-raised);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .hpan.is-hijacked {
+    overflow: hidden;
+  }
+
+  .hpan-track {
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-2xl);
+    width: max-content;
+    padding: var(--space-2xl) var(--page-pad);
+  }
+
+  .hpan.is-hijacked .hpan-track {
+    height: 100dvh;
+    align-items: center;
+    padding-block: 0;
+  }
+
+  .hpan-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-s);
+    min-width: clamp(200px, 24vw, 360px);
+    scroll-snap-align: start;
+  }
+
+  .hpan-intro h2 {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    line-height: 1;
+  }
+
+  .slide {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    width: clamp(280px, 55vw, 720px);
+    flex-shrink: 0;
+    text-decoration: none;
+    scroll-snap-align: center;
+  }
+
+  .slide-media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+  }
+
+  .slide-media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .slide:hover .slide-media :global(img) {
+      transform: scale(1.04);
+    }
+  }
+
+  .slide-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .slide-cat {
+    color: var(--text-3);
+  }
+
+  .slide-title {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .slide:hover .slide-title {
+    color: var(--accent);
+  }
+
+  .slide-summary {
+    font-size: var(--step--1);
+    max-width: 52ch;
   }
 
   .rows {

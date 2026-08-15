@@ -24,6 +24,7 @@
 
   /* Typographie */
   --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-display: 'Outfit Variable', 'Geist Variable', system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 
   /* Échelle fluide (mobile → desktop) */

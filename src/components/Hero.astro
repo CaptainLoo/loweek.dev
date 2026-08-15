@@ -44,6 +44,7 @@ const lastName = rest.join(' ');
   }
 
   .hero-name {
+    font-family: var(--font-display);
     font-size: clamp(3.4rem, 11.5vw, 10rem);
     letter-spacing: -0.04em;
     line-height: 0.92;
@@ -51,16 +52,15 @@ const lastName = rest.join(' ');
     text-transform: uppercase;
   }
 
-  /* Le nom de famille en contour : même famille, même corps, autre matière */
+  /* Le nom de famille en accent : même famille, même corps, autre couleur */
   .outlined > span {
-    color: transparent;
-    -webkit-text-stroke: 2px var(--text);
+    color: var(--accent);
   }
 
   .hero-role {
     display: block;
     margin-top: var(--space-l);
-    color: var(--accent);
+    color: var(--text-2);
     font-size: clamp(1.3rem, 3vw, 2.4rem);
     font-weight: 500;
     letter-spacing: -0.01em;

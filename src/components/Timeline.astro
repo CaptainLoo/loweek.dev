@@ -26,46 +26,46 @@ function formatPeriod(start: Date, end: Date | null): string {
 <div class="timeline-wrap">
   <span class="draw-line" data-draw-line aria-hidden="true"></span>
   <ol class="timeline" role="list">
-  {
-    experiences.map((experience, i) => (
-      <li class="entry" data-reveal>
-        <div class="entry-meta">
-          <p class="mono period" class:list={{ current: experience.data.end === null }}>
-            {formatPeriod(experience.data.start, experience.data.end)}
-          </p>
-        </div>
-        <div class="entry-body">
-          <h2>
-            {experience.data.position}
-            <span class="company">{experience.data.company}</span>
-          </h2>
-          <ul class="missions" role="list">
-            {experience.data.missions.map((mission) => (
-              <li>{mission}</li>
-            ))}
-          </ul>
-          {experience.data.technologies && experience.data.technologies.length > 0 && (
-            <ul class="tech mono" role="list">
-              {experience.data.technologies.map((tech) => (
-                <li>{tech}</li>
+    {
+      experiences.map((experience, i) => (
+        <li class="entry" data-reveal>
+          <div class="entry-meta">
+            <p class="mono period" class:list={{ current: experience.data.end === null }}>
+              {formatPeriod(experience.data.start, experience.data.end)}
+            </p>
+          </div>
+          <div class="entry-body">
+            <h2>
+              {experience.data.position}
+              <span class="company">{experience.data.company}</span>
+            </h2>
+            <ul class="missions" role="list">
+              {experience.data.missions.map((mission) => (
+                <li>{mission}</li>
               ))}
             </ul>
-          )}
-          {experience.data.projects && experience.data.projects.length > 0 && (
-            <p class="related mono">
-              {t.experiences.relatedProjects} :
-              {experience.data.projects.map((ref) => (
-                <a href={localePath(locale, `/projets/${splitId(ref.id).slug}/`)}>
-                  {projectTitles.get(ref.id) ?? splitId(ref.id).slug}
-                </a>
-              ))}
-            </p>
-          )}
-        </div>
-        {i === 0 && <span class="sr-only">({t.experiences.current})</span>}
-      </li>
-    ))
-  }
+            {experience.data.technologies && experience.data.technologies.length > 0 && (
+              <ul class="tech mono" role="list">
+                {experience.data.technologies.map((tech) => (
+                  <li>{tech}</li>
+                ))}
+              </ul>
+            )}
+            {experience.data.projects && experience.data.projects.length > 0 && (
+              <p class="related mono">
+                {t.experiences.relatedProjects} :
+                {experience.data.projects.map((ref) => (
+                  <a href={localePath(locale, `/projets/${splitId(ref.id).slug}/`)}>
+                    {projectTitles.get(ref.id) ?? splitId(ref.id).slug}
+                  </a>
+                ))}
+              </p>
+            )}
+          </div>
+          {i === 0 && <span class="sr-only">({t.experiences.current})</span>}
+        </li>
+      ))
+    }
   </ol>
 </div>
 
