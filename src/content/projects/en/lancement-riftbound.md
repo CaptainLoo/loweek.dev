@@ -15,7 +15,7 @@ outcome: >-
 summary: >-
   Built a new TCG product line from scratch: $140,000 in six months against a
   $60,000 annual target.
-cover: ../../../assets/covers/riftbound-launch.svg
+cover: ../../../assets/covers/riftbound-launch.png
 confidential: false
 date: 2026-01-15
 order: 3

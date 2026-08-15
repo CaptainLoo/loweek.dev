@@ -15,7 +15,7 @@ outcome: >-
 summary: >-
   Création d'une nouvelle gamme TCG de A à Z : 140 000 $ en six mois pour un
   objectif annuel de 60 000 $.
-cover: ../../../assets/covers/riftbound-launch.svg
+cover: ../../../assets/covers/riftbound-launch.png
 confidential: false
 date: 2026-01-15
 order: 3
