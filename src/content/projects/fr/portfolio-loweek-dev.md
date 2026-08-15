@@ -16,6 +16,9 @@ summary: >-
   Ce portfolio : site statique bilingue piloté par le contenu, construit en
   spec-driven development.
 cover: ../../../assets/covers/portfolio.png
+gallery:
+  - ../../../assets/shots/portfolio-home.png
+  - ../../../assets/shots/portfolio-projets.png
 links:
   source: https://github.com/CaptainLoo
 confidential: false

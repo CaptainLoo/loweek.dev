@@ -108,6 +108,11 @@ const rows = [
             <p data-reveal>{paragraph}</p>
           ))}
         </div>
+        {profile.avatar && (
+          <div class="about-avatar" data-reveal>
+            <Image src={profile.avatar} alt={profile.name} widths={[320, 640]} sizes="280px" />
+          </div>
+        )}
       </section>
     )
   }
@@ -279,9 +284,22 @@ const rows = [
 
   .about {
     display: grid;
-    grid-template-columns: minmax(140px, 220px) 1fr;
+    grid-template-columns: minmax(140px, 220px) 1fr auto;
     gap: var(--space-l) var(--space-2xl);
     padding-block: var(--space-3xl) 0;
+    align-items: start;
+  }
+
+  .about-avatar {
+    width: clamp(180px, 20vw, 280px);
+    border: 1px solid var(--line-strong);
+    overflow: hidden;
+  }
+
+  .about-avatar :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .about-title {
@@ -311,6 +329,11 @@ const rows = [
     .about {
       grid-template-columns: 1fr;
       gap: var(--space-s);
+    }
+
+    .about-avatar {
+      order: -1;
+      width: 140px;
     }
   }
 
