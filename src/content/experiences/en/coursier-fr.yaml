@@ -4,7 +4,10 @@ company: Coursier.fr
 start: 2023-01-01
 end: 2024-01-01
 missions:
-  - 'Ran day-to-day urban delivery operations'
-  - 'Coordinated couriers, clients and dispatch, resolved delivery incidents'
+  - 'Ran day-to-day operations of an urban delivery service in Paris: urgent runs, recurring routes and dedicated courier services'
+  - 'Planned and dispatched couriers (bike, cargo bike, motorbike, car) based on volumes and demand peaks'
+  - 'Tracked delivery deadlines and resolved incidents in real time, working directly with B2B clients'
+  - 'Monitored operational indicators: punctuality, volumes, incidents'
 technologies:
+  - Dispatch tools
   - Excel

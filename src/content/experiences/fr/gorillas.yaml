@@ -4,9 +4,11 @@ company: Gorillas
 start: 2021-06-01
 end: 2023-01-01
 missions:
-  - 'Supervision d’un entrepôt de quick-commerce à fort volume'
-  - 'Amélioration des processus de préparation de commandes et d’inventaire'
+  - 'Supervision des opérations d’un dark store de quick-commerce : préparation des commandes en moins de 10 minutes et passation aux livreurs'
+  - 'Gestion de l’inventaire en flux tendu : réceptions, réassorts, exactitude du stock en temps réel et maîtrise de la démarque'
+  - 'Organisation des shifts préparateurs et livreurs, adaptation des effectifs aux pics de demande'
+  - 'Suivi des KPI (délai de préparation, exactitude des commandes, disponibilité produits) et amélioration continue des processus de picking'
   - 'Recrutement, formation et accompagnement des équipes'
 technologies:
-  - Outils logistiques internes
+  - WMS quick-commerce
   - Excel

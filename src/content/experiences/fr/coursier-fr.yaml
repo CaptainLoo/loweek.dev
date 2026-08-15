@@ -4,7 +4,10 @@ company: Coursier.fr
 start: 2023-01-01
 end: 2024-01-01
 missions:
-  - 'Pilotage des opérations quotidiennes de livraison urbaine'
-  - 'Coordination entre coursiers, clients et exploitation, résolution des incidents de livraison'
+  - 'Pilotage de l’exploitation quotidienne d’un service de livraison urbaine à Paris : courses urgentes, tournées régulières et mises à disposition'
+  - 'Planification et affectation des coursiers (vélo, vélo cargo, moto, voiture) en fonction des volumes et des pics d’activité'
+  - 'Suivi des délais et résolution en temps réel des incidents de livraison, en lien direct avec les clients B2B'
+  - 'Suivi des indicateurs d’exploitation : ponctualité, volumes, incidents'
 technologies:
+  - Outils de dispatch
   - Excel

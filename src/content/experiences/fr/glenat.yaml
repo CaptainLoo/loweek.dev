@@ -1,10 +1,12 @@
 # Dates approximatives (année confirmée, mois à préciser)
-position: Store Manager
+position: Gérant de boutique
 company: Glénat
 start: 2024-01-01
 end: 2024-11-01
 missions:
-  - 'Gestion complète d’un point de vente : équipe, stock, merchandising et ventes'
-  - 'Suivi des indicateurs de performance du magasin'
+  - 'Gérance de la librairie spécialisée de Glénat, l’un des plus grands éditeurs français (BD, manga)'
+  - 'Gestion complète du point de vente : assortiment, stock, réceptions et mise en avant des nouveautés'
+  - 'Vente et conseil client, animation du magasin et suivi des indicateurs de performance'
 technologies:
+  - Logiciel de caisse
   - Excel
