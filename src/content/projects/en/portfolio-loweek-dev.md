@@ -20,10 +20,8 @@ links:
   source: https://github.com/CaptainLoo
 confidential: false
 date: 2026-08-15
-order: 1
+order: 4
 ---
-
-<!-- TODO: update the source link to the public repo once created -->
 
 ## The starting point
 

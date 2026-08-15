@@ -2,8 +2,8 @@
 title: Loyalty Ranks
 category: pro
 context: >-
-  An e-commerce store for games and hobbies was paying a costly subscription to a
-  third-party loyalty service. Goal: replace it with an internal Shopify app,
+  Banana Games & Hobby was paying a costly subscription to a third-party
+  loyalty service. Goal: replace it with an internal Shopify app,
   tailored to the store's own program.
 role: End-to-end design and development of the application
 technologies:
@@ -19,10 +19,8 @@ summary: >-
 cover: ../../../assets/covers/loyalty-ranks.svg
 confidential: false
 date: 2026-06-01
-order: 1
+order: 4
 ---
-
-<!-- TODO: enrich the case study with real project details -->
 
 ## The starting point
 

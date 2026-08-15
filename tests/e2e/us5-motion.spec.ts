@@ -42,7 +42,15 @@ test.describe('US5 motion', () => {
     await page.waitForTimeout(600);
     const section = page.locator('#perso');
     await expect(section).toBeVisible();
-    // Les cartes de la section ciblée finissent visibles
+    // La première carte visible de la section est révélée (pas d'état cassé)
+    await expect(section.locator('[data-reveal]').first()).toHaveClass(/is-inview/);
+    // Après un parcours jusqu'en bas, toutes les cartes finissent révélées
+    await page.evaluate(async () => {
+      for (let y = 0; y <= document.body.scrollHeight; y += 300) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 40));
+      }
+    });
     for (const el of await section.locator('[data-reveal]').all()) {
       await expect(el).toHaveClass(/is-inview/);
     }

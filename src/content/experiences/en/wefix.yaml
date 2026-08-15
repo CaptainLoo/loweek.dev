@@ -1,0 +1,10 @@
+# Approximate dates (years confirmed, months to refine)
+position: Manager, technician & sales
+company: Wefix
+start: 2016-01-01
+end: 2017-12-01
+missions:
+  - 'Diagnosed and repaired smartphones in-store'
+  - 'Customer sales and advice, store management'
+technologies:
+  - Diagnostic tools

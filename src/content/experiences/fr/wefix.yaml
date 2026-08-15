@@ -1,0 +1,10 @@
+# Dates approximatives (années confirmées, mois à préciser)
+position: Manager, technicien & vente
+company: Wefix
+start: 2016-01-01
+end: 2017-12-01
+missions:
+  - 'Diagnostic et réparation de smartphones en point de vente'
+  - 'Vente et conseil client, gestion du point de vente'
+technologies:
+  - Outils de diagnostic

@@ -1,13 +1,14 @@
 name: Loïc Dumont
-headline: Full-stack developer
+headline: Operations, e-commerce & automation
 pitch: >-
-  I design and ship complete web products, from business need to deployment.
-  My playground: polished interfaces and simple, durable systems.
+  Bilingual FR/EN, over eight years of experience in high-volume environments.
+  I turn recurring problems into repeatable processes, and processes into
+  automations: APIs, Shopify Flow, AI agents.
 contacts:
   email: dumont.loic95@gmail.com
-  linkedin: https://www.linkedin.com/in/loic-dumont # TODO: verify the exact profile URL
+  linkedin: https://www.linkedin.com/in/dumont-loic
   github: https://github.com/CaptainLoo
 seo:
   description: >-
-    Portfolio of Loïc Dumont, full-stack developer. Personal projects,
-    professional work and experience.
+    Portfolio of Loïc Dumont, operations, e-commerce and automation specialist
+    in Toronto. Projects, automations and experience.

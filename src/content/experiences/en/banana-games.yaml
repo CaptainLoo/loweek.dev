@@ -1,0 +1,22 @@
+position: Operations Manager
+company: Banana Games & Hobby
+start: 2024-12-01
+end: null
+missions:
+  - 'Contributed to annual revenue growth from $1.5M to $6M in 18 months'
+  - 'Managed high-volume flows: about 12,500 monthly orders, 25,000 Shopify customers and over 1,000 events per year'
+  - 'Created three new sales channels and synchronized inventory across platforms'
+  - 'Centralized multichannel customer service through APIs, Shopify Flow, an AI agent and Slack'
+  - 'Daily relationships with Asmodee and several other distributors'
+  - 'Launched the Riftbound product line: $140,000 generated in six months against a $60,000 annual target'
+technologies:
+  - Shopify
+  - Shopify Flow
+  - APIs
+  - Slack
+  - Google Sheets
+projects:
+  - en/automatisation-service-client
+  - en/product-tool
+  - en/lancement-riftbound
+  - en/loyalty-ranks

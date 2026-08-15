@@ -1,0 +1,14 @@
+# Dates approximatives (années confirmées, mois à préciser)
+position: Fondateur, import & e-commerce TCG
+company: Activité indépendante
+start: 2023-01-01
+end: 2026-01-01
+missions:
+  - 'Sourcing et import de produits TCG, gestion du stock et des marges en autonomie complète'
+  - 'Vente multicanale en ligne, en parallèle d’un emploi à temps plein'
+technologies:
+  - eBay
+  - Whatnot
+  - Google Sheets
+projects:
+  - fr/import-ecommerce-tcg
