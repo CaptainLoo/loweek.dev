@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Timeline from '../../components/Timeline.astro';
+import { getExperiences, getProjects } from '../../scripts/content';
+import { locales, useTranslations, type Locale } from '../../scripts/i18n';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+const experiences = await getExperiences(locale);
+const projects = await getProjects(locale);
+const projectTitles = new Map(projects.map((p) => [p.id, p.data.title]));
+---
+
+<Base locale={locale} title={t.experiences.title} description={t.experiences.intro}>
+  <div class="container">
+    <header class="page-head">
+      <h1>{t.experiences.title}</h1>
+      <p class="text-2">{t.experiences.intro}</p>
+    </header>
+    <Timeline locale={locale} experiences={experiences} projectTitles={projectTitles} />
+  </div>
+</Base>
+
+<style>
+  .page-head {
+    padding-block: var(--space-3xl) var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .page-head h1 {
+    font-size: var(--step-5);
+  }
+</style>

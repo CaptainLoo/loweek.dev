@@ -11,25 +11,28 @@ Appliqué à la compilation par `src/content.config.ts` — un contenu invalide 
 ```ts
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
-  schema: ({ image }) => z.object({
-    title: z.string().min(1),
-    category: z.enum(['perso', 'pro']),
-    context: z.string().min(1),
-    role: z.string().min(1),
-    technologies: z.array(z.string().min(1)).min(1),
-    outcome: z.string().min(1),
-    summary: z.string().min(1).max(200),
-    cover: image(),
-    gallery: z.array(image()).optional(),
-    links: z.object({
-      demo: z.string().url().optional(),
-      source: z.string().url().optional(),
-    }).optional(),
-    confidential: z.boolean().default(false),
-    date: z.coerce.date(),
-    order: z.number().int().optional(),
-    draft: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().min(1),
+      category: z.enum(['perso', 'pro']),
+      context: z.string().min(1),
+      role: z.string().min(1),
+      technologies: z.array(z.string().min(1)).min(1),
+      outcome: z.string().min(1),
+      summary: z.string().min(1).max(200),
+      cover: image(),
+      gallery: z.array(image()).optional(),
+      links: z
+        .object({
+          demo: z.string().url().optional(),
+          source: z.string().url().optional(),
+        })
+        .optional(),
+      confidential: z.boolean().default(false),
+      date: z.coerce.date(),
+      order: z.number().int().optional(),
+      draft: z.boolean().default(false),
+    }),
 });
 ```
 
@@ -40,15 +43,17 @@ Corps Markdown = étude de cas (sections libres ; visuels via `astro:assets`).
 ```ts
 const experiences = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/content/experiences' }),
-  schema: z.object({
-    position: z.string().min(1),
-    company: z.string().min(1),
-    start: z.coerce.date(),
-    end: z.coerce.date().nullable(),
-    missions: z.array(z.string().min(1)).min(1),
-    technologies: z.array(z.string()).optional(),
-    projects: z.array(reference('projects')).optional(),
-  }).refine(e => e.end === null || e.end >= e.start),
+  schema: z
+    .object({
+      position: z.string().min(1),
+      company: z.string().min(1),
+      start: z.coerce.date(),
+      end: z.coerce.date().nullable(),
+      missions: z.array(z.string().min(1)).min(1),
+      technologies: z.array(z.string()).optional(),
+      projects: z.array(reference('projects')).optional(),
+    })
+    .refine((e) => e.end === null || e.end >= e.start),
 });
 ```
 
@@ -57,21 +62,22 @@ const experiences = defineCollection({
 ```ts
 const profile = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/profile' }),
-  schema: ({ image }) => z.object({
-    name: z.string().min(1),
-    headline: z.string().min(1),
-    pitch: z.string().min(1),
-    avatar: image().optional(),
-    contacts: z.object({
-      email: z.string().email(),
-      linkedin: z.string().url(),
-      github: z.string().url(),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string().min(1),
+      headline: z.string().min(1),
+      pitch: z.string().min(1),
+      avatar: image().optional(),
+      contacts: z.object({
+        email: z.string().email(),
+        linkedin: z.string().url(),
+        github: z.string().url(),
+      }),
+      seo: z.object({
+        description: z.string().min(1),
+        ogImage: image().optional(),
+      }),
     }),
-    seo: z.object({
-      description: z.string().min(1),
-      ogImage: image().optional(),
-    }),
-  }),
 });
 ```
 

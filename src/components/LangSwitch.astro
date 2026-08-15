@@ -1,0 +1,43 @@
+---
+import { alternatePath, type Locale, useTranslations } from '../scripts/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const other = locale === 'fr' ? 'en' : 'fr';
+const href = alternatePath(locale, Astro.url.pathname);
+---
+
+<a class="lang mono" href={href} aria-label={t.a11y.langSwitch} data-astro-reload>
+  <span aria-hidden="true">{locale.toUpperCase()}</span>
+  <span class="sep" aria-hidden="true">/</span>
+  {other.toUpperCase()}
+</a>
+
+<style>
+  .lang {
+    display: inline-flex;
+    gap: 0.4em;
+    align-items: baseline;
+    text-decoration: none;
+    padding: var(--space-2xs) var(--space-s);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .lang:hover {
+    border-color: var(--accent);
+  }
+
+  .lang > span[aria-hidden]:first-child {
+    color: var(--text-3);
+  }
+
+  .sep {
+    color: var(--line-strong);
+  }
+</style>

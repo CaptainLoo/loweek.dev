@@ -44,17 +44,17 @@ ajout de contenu sans modification de composants
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+_GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
-| Principe | Conformité du plan | Statut |
-|---|---|---|
-| I. Design distinctif | CSS tokens sur mesure, pas de framework CSS ; validation `design-taste-frontend` prévue à chaque tâche UI | ✅ |
-| II. Motion au service du contenu | GSAP `matchMedia` + Lenis désactivé sous `prefers-reduced-motion` ; animations transform/opacity only | ✅ |
-| III. Performance | Astro statique zéro-JS par défaut ; Lighthouse CI budgets bloquants ; `astro:assets` pour les images | ✅ |
-| IV. Accessibilité | axe-core dans les E2E ; sémantique HTML des gabarits ; contenu accessible sans JS | ✅ |
-| V. Contenu structuré | Collections `projects`/`experiences`/`profile` ; schéma zod rend contexte/rôle/technos/résultat obligatoires au build | ✅ |
-| VI. Simplicité | Pas de backend, pas de CMS, pas de framework UI, dépendances runtime limitées à GSAP + Lenis | ✅ |
-| Contraintes (pnpm, git par feature, SEO, responsive) | pnpm ; branche `001-portfolio-loweek-dev` ; sitemap + OG + hreflang ; mobile-first | ✅ |
+| Principe                                             | Conformité du plan                                                                                                    | Statut |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------ |
+| I. Design distinctif                                 | CSS tokens sur mesure, pas de framework CSS ; validation `design-taste-frontend` prévue à chaque tâche UI             | ✅     |
+| II. Motion au service du contenu                     | GSAP `matchMedia` + Lenis désactivé sous `prefers-reduced-motion` ; animations transform/opacity only                 | ✅     |
+| III. Performance                                     | Astro statique zéro-JS par défaut ; Lighthouse CI budgets bloquants ; `astro:assets` pour les images                  | ✅     |
+| IV. Accessibilité                                    | axe-core dans les E2E ; sémantique HTML des gabarits ; contenu accessible sans JS                                     | ✅     |
+| V. Contenu structuré                                 | Collections `projects`/`experiences`/`profile` ; schéma zod rend contexte/rôle/technos/résultat obligatoires au build | ✅     |
+| VI. Simplicité                                       | Pas de backend, pas de CMS, pas de framework UI, dépendances runtime limitées à GSAP + Lenis                          | ✅     |
+| Contraintes (pnpm, git par feature, SEO, responsive) | pnpm ; branche `001-portfolio-loweek-dev` ; sitemap + OG + hreflang ; mobile-first                                    | ✅     |
 
 **Gate initial : PASS** — aucune violation, tableau Complexity Tracking sans objet.
 

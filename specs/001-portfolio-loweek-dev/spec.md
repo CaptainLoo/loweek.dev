@@ -8,7 +8,7 @@
 
 **Input**: User description: "Portfolio en ligne loweek.dev : site personnel visuellement impactant et très moderne destiné à de potentiels employeurs. Référence les projets personnels, les projets professionnels et les expériences professionnelles, organisés en catégories bien définies. Navigation ultra moderne, effets de scroll maîtrisés. Chaque projet expose contexte, rôle, technologies, résultat. Contenu séparé de la présentation."
 
-## User Scenarios & Testing *(mandatory)*
+## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Un recruteur découvre le profil en un coup d'œil (Priority: P1)
 
@@ -150,7 +150,7 @@ tout le contenu reste accessible sans animation.
 - Traduction manquante : impossible par construction — la parité FR/EN du contenu est
   vérifiée à la compilation ; un contenu sans sa traduction bloque la publication.
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 ### Functional Requirements
 
@@ -201,7 +201,7 @@ tout le contenu reste accessible sans animation.
 - **Catégorie** : regroupement de contenu (projets perso, projets pro, expériences) ;
   attributs — libellé, description courte, ordre.
 
-## Success Criteria *(mandatory)*
+## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
 

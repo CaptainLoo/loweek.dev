@@ -1,0 +1,10 @@
+# TODO: replace with a real previous role
+position: 'TODO: previous role'
+company: 'TODO: company'
+start: 2021-09-01
+end: 2023-12-31
+missions:
+  - 'TODO: key mission #1'
+  - 'TODO: key mission #2'
+technologies:
+  - JavaScript

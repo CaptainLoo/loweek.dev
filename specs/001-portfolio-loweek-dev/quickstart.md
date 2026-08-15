@@ -26,17 +26,17 @@ pnpm preview
 
 ## Scénarios de validation
 
-| # | Scénario | Commande / action | Attendu |
-|---|---|---|---|
-| 1 | **Build & schémas** (FR-004/006) | `pnpm build` | Build OK ; retirer `outcome` d'un projet de test → build échoue |
-| 2 | **US1 découverte** | Ouvrir `/fr/` mobile & desktop | Nom + headline + pitch visibles sans interaction ; nav vers les 3 catégories en 1 clic |
-| 3 | **US2 projets** | `/fr/projets/` puis une carte | Cartes perso/pro distinctes ; étude de cas avec contexte, rôle, technos, résultat ; URL directe du projet fonctionne |
-| 4 | **US3 parcours** | `/fr/experiences/` | Timeline anti-chronologique : poste, entreprise, période, missions |
-| 5 | **US4 contact** (FR-007) | Depuis chaque page | mailto / LinkedIn / GitHub accessibles en ≤ 3 interactions |
-| 6 | **US5 motion** (FR-008) | Parcours complet en scroll ; puis émuler `prefers-reduced-motion` | Scroll fluide sans saccade ; en reduced-motion : contenu intégral, zéro animation |
-| 7 | **i18n** (FR-013) | `/` avec navigateur FR puis EN ; sélecteur de langue sur une étude de cas | Redirection selon la langue ; le switch conserve la page courante ; hreflang présents |
-| 8 | **404** (FR-011) | URL inconnue | Page 404 stylée + lien accueil |
-| 9 | **Sans JS** | Désactiver JS, parcourir `/fr/…` | Contenu et navigation complets (hors effets) |
+| #   | Scénario                         | Commande / action                                                         | Attendu                                                                                                              |
+| --- | -------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Build & schémas** (FR-004/006) | `pnpm build`                                                              | Build OK ; retirer `outcome` d'un projet de test → build échoue                                                      |
+| 2   | **US1 découverte**               | Ouvrir `/fr/` mobile & desktop                                            | Nom + headline + pitch visibles sans interaction ; nav vers les 3 catégories en 1 clic                               |
+| 3   | **US2 projets**                  | `/fr/projets/` puis une carte                                             | Cartes perso/pro distinctes ; étude de cas avec contexte, rôle, technos, résultat ; URL directe du projet fonctionne |
+| 4   | **US3 parcours**                 | `/fr/experiences/`                                                        | Timeline anti-chronologique : poste, entreprise, période, missions                                                   |
+| 5   | **US4 contact** (FR-007)         | Depuis chaque page                                                        | mailto / LinkedIn / GitHub accessibles en ≤ 3 interactions                                                           |
+| 6   | **US5 motion** (FR-008)          | Parcours complet en scroll ; puis émuler `prefers-reduced-motion`         | Scroll fluide sans saccade ; en reduced-motion : contenu intégral, zéro animation                                    |
+| 7   | **i18n** (FR-013)                | `/` avec navigateur FR puis EN ; sélecteur de langue sur une étude de cas | Redirection selon la langue ; le switch conserve la page courante ; hreflang présents                                |
+| 8   | **404** (FR-011)                 | URL inconnue                                                              | Page 404 stylée + lien accueil                                                                                       |
+| 9   | **Sans JS**                      | Désactiver JS, parcourir `/fr/…`                                          | Contenu et navigation complets (hors effets)                                                                         |
 
 ## Suites automatisées
 

@@ -1,0 +1,107 @@
+---
+import { localePath, type Locale, useTranslations } from '../scripts/i18n';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const path = Astro.url.pathname;
+
+const links = [
+  { href: localePath(locale, '/projets/'), label: t.nav.projects },
+  { href: localePath(locale, '/experiences/'), label: t.nav.experiences },
+];
+
+function isActive(href: string): boolean {
+  return path.startsWith(href);
+}
+---
+
+<header class="nav-wrap">
+  <nav class="container nav" aria-label={t.a11y.mainNav}>
+    <a class="brand mono" href={localePath(locale, '/')}>loweek.dev</a>
+    <div class="links">
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+      <a href="#contact">{t.nav.contact}</a>
+      <LangSwitch locale={locale} />
+    </div>
+  </nav>
+</header>
+
+<style>
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+    background: var(--bg-overlay);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    height: 64px;
+  }
+
+  .brand {
+    text-decoration: none;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 2.5vw, 2rem);
+  }
+
+  .links > a {
+    text-decoration: none;
+    color: var(--text-2);
+    font-size: var(--step--1);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .links > a:hover,
+  .links > a[aria-current='page'] {
+    color: var(--text);
+  }
+
+  .links > a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  @media (max-width: 480px) {
+    .nav {
+      height: auto;
+      flex-wrap: wrap;
+      row-gap: 0;
+      padding-block: var(--space-s);
+    }
+
+    .brand {
+      font-size: var(--step--1);
+    }
+
+    .links {
+      flex-basis: 100%;
+      justify-content: space-between;
+      padding-top: var(--space-xs);
+    }
+  }
+</style>

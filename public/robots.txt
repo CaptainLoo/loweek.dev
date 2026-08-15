@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://loweek.dev/sitemap-index.xml

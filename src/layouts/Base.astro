@@ -1,0 +1,99 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import { getProfile } from '../scripts/content';
+import { alternatePath, type Locale, useTranslations } from '../scripts/i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  ogImage?: string | undefined;
+}
+
+const { locale, title, description, ogImage } = Astro.props;
+const t = useTranslations(locale);
+const profile = (await getProfile(locale)).data;
+
+const site = Astro.site ?? new URL('https://loweek.dev');
+const canonical = new URL(Astro.url.pathname, site);
+const altUrl = new URL(alternatePath(locale, Astro.url.pathname), site);
+const ogImageUrl = new URL(ogImage ?? '/og-default.png', site);
+const fullTitle = `${title} · ${t.meta.titleSuffix}`;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="alternate" hreflang={locale} href={canonical} />
+    <link rel="alternate" hreflang={locale === 'fr' ? 'en' : 'fr'} href={altUrl} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', site)} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.a11y.skipToContent}</a>
+    <Nav locale={locale} />
+    <main id="main">
+      <slot />
+    </main>
+    <footer id="contact" class="footer">
+      <div class="container footer-grid">
+        <div>
+          <h2 class="footer-title">{t.contact.title}</h2>
+          <ContactLinks locale={locale} profile={profile} />
+        </div>
+        <p class="mono footer-meta">
+          {profile.name} · {profile.headline}
+        </p>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>
+
+<style>
+  .footer {
+    margin-top: var(--space-4xl);
+    border-top: 1px solid var(--line);
+    padding-block: var(--space-3xl) var(--space-xl);
+  }
+
+  .footer-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  .footer-title {
+    font-size: var(--step-3);
+    margin-bottom: var(--space-l);
+  }
+
+  .footer-meta {
+    color: var(--text-3);
+  }
+</style>

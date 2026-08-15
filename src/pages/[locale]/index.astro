@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import { getProfile, getProjects, getExperiences } from '../../scripts/content';
+import { locales, localePath, useTranslations, type Locale } from '../../scripts/i18n';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+const profile = (await getProfile(locale)).data;
+const projects = await getProjects(locale);
+const experiences = await getExperiences(locale);
+
+const perso = projects.filter((p) => p.data.category === 'perso');
+const pro = projects.filter((p) => p.data.category === 'pro');
+const latestExperience = experiences[0];
+---
+
+<Base locale={locale} title={profile.headline} description={profile.seo.description}>
+  <Hero locale={locale} profile={profile} />
+
+  <section class="teasers container" aria-label={t.nav.projects}>
+    <a class="teaser wide" href={localePath(locale, '/projets/#pro')} data-reveal>
+      <h2>{t.categories.pro.label}</h2>
+      <p class="text-2">{t.categories.pro.blurb}</p>
+      {pro[0] && <p class="teaser-latest mono">{pro[0].data.title}</p>}
+    </a>
+    <a class="teaser" href={localePath(locale, '/projets/#perso')} data-reveal>
+      <h2>{t.categories.perso.label}</h2>
+      <p class="text-2">{t.categories.perso.blurb}</p>
+      {perso[0] && <p class="teaser-latest mono">{perso[0].data.title}</p>}
+    </a>
+    <a class="teaser full" href={localePath(locale, '/experiences/')} data-reveal>
+      <h2>{t.categories.experiences.label}</h2>
+      <p class="text-2">{t.categories.experiences.blurb}</p>
+      {
+        latestExperience && (
+          <p class="teaser-latest mono">
+            {latestExperience.data.position} · {latestExperience.data.company}
+          </p>
+        )
+      }
+    </a>
+  </section>
+</Base>
+
+<style>
+  .teasers {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-m);
+    padding-block: var(--space-3xl);
+  }
+
+  .teaser {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding: var(--space-xl);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-surface);
+    text-decoration: none;
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .teaser:hover {
+    border-color: var(--accent);
+  }
+
+  .teaser:hover h2 {
+    color: var(--accent);
+  }
+
+  .teaser h2 {
+    font-size: var(--step-3);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .teaser-latest {
+    margin-top: auto;
+    color: var(--text-3);
+    padding-top: var(--space-l);
+  }
+
+  .teaser.full {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 767px) {
+    .teasers {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

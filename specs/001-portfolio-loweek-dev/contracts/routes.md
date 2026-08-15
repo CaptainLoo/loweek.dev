@@ -7,16 +7,16 @@ Toutes les pages sont générées statiquement. Les URLs sont l'interface publiq
 
 ## Table des routes
 
-| URL | Page | Contenu | Notes |
-|---|---|---|---|
-| `/` | Redirection de langue | Détecte `navigator.language` → `/fr/` ou `/en/` ; liens manuels en fallback sans JS | `<meta>`/liens hreflang `x-default` |
-| `/fr/` · `/en/` | Accueil | Hero (nom, headline, pitch), aperçus des 3 catégories, contact | US1 |
-| `/fr/projets/` · `/en/projets/` | Index projets | Cartes par catégorie perso/pro, bascule immédiate | US2 — segment `projets` identique dans les deux langues (simplicité, YAGNI) |
-| `/fr/projets/<slug>/` · `/en/projets/<slug>/` | Étude de cas | Contexte, rôle, technologies, résultat, visuels, liens | US2, FR-014 |
-| `/fr/experiences/` · `/en/experiences/` | Parcours | Timeline anti-chronologique | US3 |
-| `/404` (+ toute URL inconnue) | 404 | Identité visuelle du site + retour accueil | FR-011 |
-| `/sitemap-index.xml` | Sitemap | Générée au build, toutes locales | FR-012 |
-| `/robots.txt` | Robots | Autorise l'indexation, pointe le sitemap | FR-012 |
+| URL                                           | Page                  | Contenu                                                                             | Notes                                                                       |
+| --------------------------------------------- | --------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `/`                                           | Redirection de langue | Détecte `navigator.language` → `/fr/` ou `/en/` ; liens manuels en fallback sans JS | `<meta>`/liens hreflang `x-default`                                         |
+| `/fr/` · `/en/`                               | Accueil               | Hero (nom, headline, pitch), aperçus des 3 catégories, contact                      | US1                                                                         |
+| `/fr/projets/` · `/en/projets/`               | Index projets         | Cartes par catégorie perso/pro, bascule immédiate                                   | US2 — segment `projets` identique dans les deux langues (simplicité, YAGNI) |
+| `/fr/projets/<slug>/` · `/en/projets/<slug>/` | Étude de cas          | Contexte, rôle, technologies, résultat, visuels, liens                              | US2, FR-014                                                                 |
+| `/fr/experiences/` · `/en/experiences/`       | Parcours              | Timeline anti-chronologique                                                         | US3                                                                         |
+| `/404` (+ toute URL inconnue)                 | 404                   | Identité visuelle du site + retour accueil                                          | FR-011                                                                      |
+| `/sitemap-index.xml`                          | Sitemap               | Générée au build, toutes locales                                                    | FR-012                                                                      |
+| `/robots.txt`                                 | Robots                | Autorise l'indexation, pointe le sitemap                                            | FR-012                                                                      |
 
 ## Invariants
 

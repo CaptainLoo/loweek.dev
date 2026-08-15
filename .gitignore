@@ -9,9 +9,14 @@
 .vscode/
 .idea/
 
-# Dependencies / build (adjust once the stack is chosen)
+# Dependencies / build
 node_modules/
 dist/
-build/
+.astro/
 .env
 .env.local
+
+# Tests
+test-results/
+playwright-report/
+.lighthouseci/

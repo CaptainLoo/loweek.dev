@@ -25,9 +25,9 @@
 ## R2 — Animations & effets de scroll
 
 - **Decision**: **GSAP + ScrollTrigger** (licence gratuite depuis 2024, plugins inclus)
-  + **Lenis** pour le smooth scroll, chargés en îlots/scripts ciblés. Transitions de
-  pages via l'API **View Transitions** native pilotée par Astro (`ClientRouter`).
-  Gating systématique par `gsap.matchMedia()` sur `prefers-reduced-motion`.
+  - **Lenis** pour le smooth scroll, chargés en îlots/scripts ciblés. Transitions de
+    pages via l'API **View Transitions** native pilotée par Astro (`ClientRouter`).
+    Gating systématique par `gsap.matchMedia()` sur `prefers-reduced-motion`.
 - **Rationale**:
   - ScrollTrigger est l'outil de référence pour les effets scroll maîtrisés (pin,
     scrub, reveal) avec un contrôle fin des performances (transform/opacity only).

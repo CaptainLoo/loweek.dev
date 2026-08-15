@@ -1,0 +1,114 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import { getProjects } from '../../../scripts/content';
+import { locales, useTranslations, type Locale } from '../../../scripts/i18n';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+const projects = await getProjects(locale);
+
+const sections = [
+  { id: 'pro', ...t.categories.pro, items: projects.filter((p) => p.data.category === 'pro') },
+  {
+    id: 'perso',
+    ...t.categories.perso,
+    items: projects.filter((p) => p.data.category === 'perso'),
+  },
+];
+---
+
+<Base locale={locale} title={t.projects.title} description={t.projects.intro}>
+  <div class="container">
+    <header class="page-head">
+      <h1>{t.projects.title}</h1>
+      <p class="text-2">{t.projects.intro}</p>
+      <nav class="cat-nav mono" aria-label={t.projects.title}>
+        {sections.map((section) => <a href={`#${section.id}`}>{section.label}</a>)}
+      </nav>
+    </header>
+
+    {
+      sections.map((section) => (
+        <section id={section.id} class="cat" aria-label={section.label}>
+          <h2>{section.label}</h2>
+          <p class="text-2">{section.blurb}</p>
+          {section.items.length === 0 ? (
+            <p class="empty mono">{t.projects.empty}</p>
+          ) : (
+            <div class="grid">
+              {section.items.map((project) => (
+                <ProjectCard locale={locale} project={project} />
+              ))}
+            </div>
+          )}
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .page-head {
+    padding-block: var(--space-3xl) var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .page-head h1 {
+    font-size: var(--step-5);
+  }
+
+  .cat-nav {
+    display: flex;
+    gap: var(--space-l);
+  }
+
+  .cat-nav a {
+    color: var(--text-2);
+    text-decoration-color: var(--accent);
+    text-underline-offset: 5px;
+  }
+
+  .cat-nav a:hover {
+    color: var(--text);
+  }
+
+  .cat {
+    padding-block: var(--space-2xl);
+    /* Ancre visible sous la nav sticky */
+    scroll-margin-top: 80px;
+  }
+
+  .cat h2 {
+    font-size: var(--step-4);
+    margin-bottom: var(--space-s);
+  }
+
+  .cat > .text-2 {
+    margin-bottom: var(--space-xl);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-l);
+  }
+
+  .empty {
+    color: var(--text-3);
+    border: 1px dashed var(--line-strong);
+    padding: var(--space-xl);
+  }
+
+  @media (max-width: 767px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,173 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { localePath, type Locale, useTranslations } from '../scripts/i18n';
+import { splitId } from '../scripts/content';
+
+interface Props {
+  locale: Locale;
+  experiences: CollectionEntry<'experiences'>[];
+  projectTitles: Map<string, string>;
+}
+
+const { locale, experiences, projectTitles } = Astro.props;
+const t = useTranslations(locale);
+
+function formatPeriod(start: Date, end: Date | null): string {
+  // timeZone UTC : les dates YAML sont parsées en UTC, on les affiche telles quelles
+  const fmt = new Intl.DateTimeFormat(locale, {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  return `${fmt.format(start)} → ${end ? fmt.format(end) : t.experiences.current}`;
+}
+---
+
+<ol class="timeline" role="list">
+  {
+    experiences.map((experience, i) => (
+      <li class="entry" data-reveal>
+        <div class="entry-meta">
+          <p class="mono period" class:list={{ current: experience.data.end === null }}>
+            {formatPeriod(experience.data.start, experience.data.end)}
+          </p>
+        </div>
+        <div class="entry-body">
+          <h2>
+            {experience.data.position}
+            <span class="company">{experience.data.company}</span>
+          </h2>
+          <ul class="missions" role="list">
+            {experience.data.missions.map((mission) => (
+              <li>{mission}</li>
+            ))}
+          </ul>
+          {experience.data.technologies && experience.data.technologies.length > 0 && (
+            <ul class="tech mono" role="list">
+              {experience.data.technologies.map((tech) => (
+                <li>{tech}</li>
+              ))}
+            </ul>
+          )}
+          {experience.data.projects && experience.data.projects.length > 0 && (
+            <p class="related mono">
+              {t.experiences.relatedProjects} :
+              {experience.data.projects.map((ref) => (
+                <a href={localePath(locale, `/projets/${splitId(ref.id).slug}/`)}>
+                  {projectTitles.get(ref.id) ?? splitId(ref.id).slug}
+                </a>
+              ))}
+            </p>
+          )}
+        </div>
+        {i === 0 && <span class="sr-only">({t.experiences.current})</span>}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(140px, 220px) 1fr;
+    gap: var(--space-l) var(--space-2xl);
+    padding-block: var(--space-2xl);
+    border-top: 1px solid var(--line);
+  }
+
+  .entry:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .period {
+    color: var(--text-3);
+  }
+
+  .period.current {
+    color: var(--accent);
+  }
+
+  .entry-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .entry-body h2 {
+    font-size: var(--step-3);
+  }
+
+  .company {
+    display: block;
+    margin-top: var(--space-2xs);
+    font-size: var(--step-1);
+    font-weight: 400;
+    color: var(--text-2);
+  }
+
+  .missions {
+    padding-left: 1.2em;
+    margin: 0;
+    color: var(--text-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    list-style: square;
+  }
+
+  .missions li::marker {
+    color: var(--accent);
+  }
+
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    padding: 0;
+    list-style: none;
+    color: var(--text-3);
+  }
+
+  .tech li {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    padding: 2px 10px;
+  }
+
+  .related {
+    color: var(--text-3);
+  }
+
+  .related a {
+    color: var(--text-2);
+    text-decoration-color: var(--accent);
+    text-underline-offset: 4px;
+    margin-left: 0.5em;
+  }
+
+  .related a:hover {
+    color: var(--accent);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  @media (max-width: 767px) {
+    .entry {
+      grid-template-columns: 1fr;
+      gap: var(--space-s);
+    }
+  }
+</style>

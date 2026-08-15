@@ -1,0 +1,104 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { localePath, type Locale, useTranslations } from '../scripts/i18n';
+
+interface Props {
+  locale: Locale;
+  profile: CollectionEntry<'profile'>['data'];
+}
+
+const { locale, profile } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="hero container">
+  <h1 class="hero-name">
+    {profile.name}
+    <span class="hero-role">{profile.headline}</span>
+  </h1>
+  <p class="hero-pitch text-2">{profile.pitch}</p>
+  <div class="hero-ctas">
+    <a class="cta primary" href={localePath(locale, '/projets/')}>{t.home.projectsCta}</a>
+    <a class="cta" href={localePath(locale, '/experiences/')}>{t.home.experiencesCta}</a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: calc(100dvh - 64px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-xl);
+    padding-block: var(--space-2xl);
+  }
+
+  .hero-name {
+    font-size: var(--step-6);
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+    max-width: 12ch;
+  }
+
+  .hero-role {
+    display: block;
+    margin-top: var(--space-s);
+    color: var(--accent);
+    font-size: var(--step-3);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-pitch {
+    font-size: var(--step-1);
+    max-width: 42ch;
+    /* Décalage volontaire : la composition est asymétrique, pas centrée */
+    margin-left: clamp(0rem, 8vw, 7rem);
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-left: clamp(0rem, 8vw, 7rem);
+  }
+
+  .cta {
+    display: inline-block;
+    padding: var(--space-s) var(--space-xl);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  .cta:hover {
+    border-color: var(--accent);
+  }
+
+  .cta:active {
+    transform: scale(0.98);
+  }
+
+  .cta.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .cta.primary:hover {
+    background: var(--accent-strong);
+  }
+
+  @media (max-width: 767px) {
+    .hero-pitch,
+    .hero-ctas {
+      margin-left: 0;
+    }
+  }
+</style>
