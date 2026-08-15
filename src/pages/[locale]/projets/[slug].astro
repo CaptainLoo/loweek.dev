@@ -41,10 +41,10 @@ const facets = [
           {t.categories[project.data.category].label}
         </a>
       </p>
-      <h1>{project.data.title}</h1>
+      <h1 transition:name={`title-${splitId(project.id).slug}`}>{project.data.title}</h1>
     </header>
 
-    <div class="study-cover" data-parallax="24">
+    <div class="study-cover" transition:name={`cover-${splitId(project.id).slug}`} data-parallax="24">
       <Image
         src={project.data.cover}
         alt=""

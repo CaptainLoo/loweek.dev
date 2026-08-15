@@ -8,6 +8,15 @@ contacts:
   email: dumont.loic95@gmail.com
   linkedin: https://www.linkedin.com/in/dumont-loic
   github: https://github.com/CaptainLoo
+stats:
+  - value: '8+'
+    label: years of operations experience
+  - value: '$6M'
+    label: annual revenue reached
+  - value: '12,500'
+    label: orders managed per month
+  - value: '1,300+'
+    label: live sales completed
 seo:
   description: >-
     Portfolio of Loïc Dumont, operations, e-commerce and automation specialist

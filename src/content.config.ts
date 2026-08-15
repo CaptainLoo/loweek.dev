@@ -62,6 +62,10 @@ const profile = defineCollection({
         linkedin: z.string().url(),
         github: z.string().url(),
       }),
+      stats: z
+        .array(z.object({ value: z.string().min(1), label: z.string().min(1) }))
+        .max(4)
+        .optional(),
       seo: z.object({
         description: z.string().min(1),
         ogImage: image().optional(),

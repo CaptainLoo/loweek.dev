@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import { getProfile, getProjects, getExperiences } from '../../scripts/content';
@@ -17,81 +18,234 @@ const experiences = await getExperiences(locale);
 const perso = projects.filter((p) => p.data.category === 'perso');
 const pro = projects.filter((p) => p.data.category === 'pro');
 const latestExperience = experiences[0];
+
+const rows = [
+  {
+    href: localePath(locale, '/projets/#pro'),
+    label: t.categories.pro.label,
+    blurb: t.categories.pro.blurb,
+    meta: pro[0]?.data.title,
+    cover: pro[0]?.data.cover,
+  },
+  {
+    href: localePath(locale, '/projets/#perso'),
+    label: t.categories.perso.label,
+    blurb: t.categories.perso.blurb,
+    meta: perso[0]?.data.title,
+    cover: perso[0]?.data.cover,
+  },
+  {
+    href: localePath(locale, '/experiences/'),
+    label: t.categories.experiences.label,
+    blurb: t.categories.experiences.blurb,
+    meta: latestExperience
+      ? `${latestExperience.data.position} · ${latestExperience.data.company}`
+      : undefined,
+    cover: undefined,
+  },
+];
 ---
 
 <Base locale={locale} title={profile.headline} description={profile.seo.description}>
   <Hero locale={locale} profile={profile} />
 
-  <section class="teasers container" aria-label={t.nav.projects}>
-    <a class="teaser wide" href={localePath(locale, '/projets/#pro')} data-reveal>
-      <h2>{t.categories.pro.label}</h2>
-      <p class="text-2">{t.categories.pro.blurb}</p>
-      {pro[0] && <p class="teaser-latest mono">{pro[0].data.title}</p>}
-    </a>
-    <a class="teaser" href={localePath(locale, '/projets/#perso')} data-reveal>
-      <h2>{t.categories.perso.label}</h2>
-      <p class="text-2">{t.categories.perso.blurb}</p>
-      {perso[0] && <p class="teaser-latest mono">{perso[0].data.title}</p>}
-    </a>
-    <a class="teaser full" href={localePath(locale, '/experiences/')} data-reveal>
-      <h2>{t.categories.experiences.label}</h2>
-      <p class="text-2">{t.categories.experiences.blurb}</p>
-      {
-        latestExperience && (
-          <p class="teaser-latest mono">
-            {latestExperience.data.position} · {latestExperience.data.company}
-          </p>
-        )
-      }
-    </a>
+  {
+    profile.stats && (
+      <section class="stats" aria-label="Stats">
+        <div class="container stats-grid">
+          {profile.stats.map((stat) => (
+            <div class="stat" data-reveal>
+              <span class="stat-value">{stat.value}</span>
+              <span class="stat-label text-2">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="rows container" aria-label={t.nav.projects}>
+    {
+      rows.map((row, i) => (
+        <a class="row" href={row.href} data-reveal style={`--row-index: ${i}`}>
+          <span class="row-title">{row.label}</span>
+          <span class="row-side">
+            <span class="row-blurb text-2">{row.blurb}</span>
+            {row.meta && <span class="row-meta mono">{row.meta}</span>}
+          </span>
+          {row.cover && (
+            <span class="row-cover" aria-hidden="true">
+              <Image src={row.cover} alt="" widths={[480]} sizes="320px" />
+            </span>
+          )}
+          <span class="row-arrow" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M7 17 17 7M17 7H9M17 7v8"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+        </a>
+      ))
+    }
   </section>
 </Base>
 
 <style>
-  .teasers {
+  .stats {
+    border-block: 1px solid var(--line);
+    background: var(--bg-raised);
+  }
+
+  .stats-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: var(--space-m);
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-l);
+    padding-block: var(--space-2xl);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .stat-value {
+    font-family: var(--font-mono);
+    font-size: var(--step-4);
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: var(--step--1);
+    max-width: 18ch;
+  }
+
+  .rows {
     padding-block: var(--space-3xl);
   }
 
-  .teaser {
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr minmax(240px, 32ch) 44px;
+    align-items: center;
+    gap: var(--space-xl);
+    padding-block: var(--space-xl);
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .row-title {
+    font-size: clamp(1.9rem, 5.2vw, 4.2rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .row-side {
     display: flex;
     flex-direction: column;
-    gap: var(--space-s);
-    padding: var(--space-xl);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-surface);
-    text-decoration: none;
-    transition: border-color var(--dur-fast) var(--ease-out);
+    gap: var(--space-xs);
   }
 
-  .teaser:hover {
+  .row-blurb {
+    font-size: var(--step--1);
+  }
+
+  .row-meta {
+    color: var(--text-3);
+  }
+
+  .row-arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    color: var(--text-2);
+    transition:
+      background var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+
+  /* Visuel révélé au survol, en accompagnement du titre */
+  .row-cover {
+    position: absolute;
+    right: clamp(220px, 30%, 420px);
+    top: 50%;
+    width: clamp(180px, 22vw, 300px);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-50%) rotate(-3deg) scale(0.96);
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+    z-index: 1;
+  }
+
+  .row-cover :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .row:hover .row-title {
+      transform: translateX(1.5rem);
+      color: var(--accent);
+    }
+
+    .row:hover .row-cover {
+      opacity: 1;
+      transform: translateY(-50%) rotate(-2deg) scale(1);
+    }
+  }
+
+  .row:hover .row-arrow,
+  .row:focus-visible .row-arrow {
+    background: var(--accent);
     border-color: var(--accent);
+    color: var(--on-accent);
   }
 
-  .teaser:hover h2 {
+  .row:hover .row-title {
     color: var(--accent);
   }
 
-  .teaser h2 {
-    font-size: var(--step-3);
-    transition: color var(--dur-fast) var(--ease-out);
-  }
-
-  .teaser-latest {
-    margin-top: auto;
-    color: var(--text-3);
-    padding-top: var(--space-l);
-  }
-
-  .teaser.full {
-    grid-column: 1 / -1;
-  }
-
   @media (max-width: 767px) {
-    .teasers {
-      grid-template-columns: 1fr;
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .row {
+      grid-template-columns: 1fr 44px;
+    }
+
+    .row-side {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .row-cover {
+      display: none;
     }
   }
 </style>

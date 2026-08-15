@@ -9,17 +9,27 @@ interface Props {
 
 const { locale, profile } = Astro.props;
 const t = useTranslations(locale);
+const [firstName, ...rest] = profile.name.split(' ');
+const lastName = rest.join(' ');
 ---
 
-<section class="hero container">
+<section class="hero container" data-hero>
   <h1 class="hero-name">
-    {profile.name}
-    <span class="hero-role">{profile.headline}</span>
+    <span class="sr-only">{profile.name}, {profile.headline}</span>
+    <span aria-hidden="true">
+      <span class="line-mask" style="--line-delay: 0ms"><span>{firstName}</span></span>
+      <span class="line-mask outlined" style="--line-delay: 90ms"><span>{lastName}</span></span>
+      <span class="line-mask" style="--line-delay: 220ms">
+        <span class="hero-role">{profile.headline}</span>
+      </span>
+    </span>
   </h1>
-  <p class="hero-pitch text-2">{profile.pitch}</p>
-  <div class="hero-ctas">
-    <a class="cta primary" href={localePath(locale, '/projets/')}>{t.home.projectsCta}</a>
-    <a class="cta" href={localePath(locale, '/experiences/')}>{t.home.experiencesCta}</a>
+  <div class="hero-foot">
+    <p class="hero-pitch text-2">{profile.pitch}</p>
+    <div class="hero-ctas">
+      <a class="cta primary" href={localePath(locale, '/projets/')}>{t.home.projectsCta}</a>
+      <a class="cta" href={localePath(locale, '/experiences/')}>{t.home.experiencesCta}</a>
+    </div>
   </div>
 </section>
 
@@ -28,42 +38,57 @@ const t = useTranslations(locale);
     min-height: calc(100dvh - 64px);
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: var(--space-xl);
-    padding-block: var(--space-2xl);
+    justify-content: space-between;
+    padding-block: var(--space-2xl) var(--space-3xl);
+    gap: var(--space-2xl);
   }
 
   .hero-name {
-    font-size: var(--step-6);
-    letter-spacing: -0.03em;
-    line-height: 0.98;
-    max-width: 12ch;
+    font-size: clamp(3.4rem, 11.5vw, 10rem);
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+    font-weight: 650;
+    text-transform: uppercase;
+  }
+
+  /* Le nom de famille en contour : même famille, même corps, autre matière */
+  .outlined > span {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--text);
   }
 
   .hero-role {
     display: block;
-    margin-top: var(--space-s);
+    margin-top: var(--space-l);
     color: var(--accent);
-    font-size: var(--step-3);
+    font-size: clamp(1.3rem, 3vw, 2.4rem);
     font-weight: 500;
     letter-spacing: -0.01em;
+    text-transform: none;
+  }
+
+  .hero-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    flex-wrap: wrap;
   }
 
   .hero-pitch {
     font-size: var(--step-1);
-    max-width: 42ch;
-    /* Décalage volontaire : la composition est asymétrique, pas centrée */
-    margin-left: clamp(0rem, 8vw, 7rem);
+    max-width: 46ch;
   }
 
   .hero-ctas {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-s);
-    margin-left: clamp(0rem, 8vw, 7rem);
   }
 
   .cta {
+    position: relative;
+    overflow: hidden;
     display: inline-block;
     padding: var(--space-s) var(--space-xl);
     border: 1px solid var(--line-strong);
@@ -72,13 +97,29 @@ const t = useTranslations(locale);
     font-weight: 600;
     white-space: nowrap;
     transition:
+      color var(--dur-fast) var(--ease-out),
       border-color var(--dur-fast) var(--ease-out),
-      background var(--dur-fast) var(--ease-out),
       transform var(--dur-fast) var(--ease-out);
+  }
+
+  /* Remplissage montant au survol */
+  .cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: translateY(101%);
+    transition: transform var(--dur-base) var(--ease-out);
+    z-index: -1;
   }
 
   .cta:hover {
     border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .cta:hover::before {
+    transform: none;
   }
 
   .cta:active {
@@ -95,10 +136,17 @@ const t = useTranslations(locale);
     background: var(--accent-strong);
   }
 
-  @media (max-width: 767px) {
-    .hero-pitch,
-    .hero-ctas {
-      margin-left: 0;
+  @media (prefers-reduced-motion: reduce) {
+    .cta::before {
+      display: none;
+    }
+
+    .cta:hover {
+      color: inherit;
+    }
+
+    .cta.primary:hover {
+      color: var(--on-accent);
     }
   }
 </style>

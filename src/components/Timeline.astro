@@ -23,7 +23,9 @@ function formatPeriod(start: Date, end: Date | null): string {
 }
 ---
 
-<ol class="timeline" role="list">
+<div class="timeline-wrap">
+  <span class="draw-line" data-draw-line aria-hidden="true"></span>
+  <ol class="timeline" role="list">
   {
     experiences.map((experience, i) => (
       <li class="entry" data-reveal>
@@ -64,9 +66,25 @@ function formatPeriod(start: Date, end: Date | null): string {
       </li>
     ))
   }
-</ol>
+  </ol>
+</div>
 
 <style>
+  .timeline-wrap {
+    position: relative;
+    padding-left: var(--space-l);
+  }
+
+  .draw-line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+  }
+
+  /* Sans JS ou en reduced-motion, la ligne est simplement affichée en entier */
   .timeline {
     list-style: none;
     padding: 0;

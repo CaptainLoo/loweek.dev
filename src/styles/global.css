@@ -66,6 +66,16 @@ p {
   outline-offset: 3px;
 }
 
+/* Texte réservé aux lecteurs d'écran */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Lien d'évitement */
 .skip-link {
   position: fixed;
@@ -101,6 +111,37 @@ p {
 
 .text-2 {
   color: var(--text-2);
+}
+
+/* Grain photographique — fixe, hors interactions, très léger */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Révélation par ligne masquée (chargement du hero) — CSS pur, pas de JS */
+@media (prefers-reduced-motion: no-preference) {
+  .line-mask {
+    display: block;
+    overflow: hidden;
+  }
+
+  .line-mask > * {
+    display: block;
+    transform: translateY(110%);
+    animation: line-rise 0.9s var(--ease-out) forwards;
+    animation-delay: var(--line-delay, 0ms);
+  }
+
+  @keyframes line-rise {
+    to {
+      transform: none;
+    }
+  }
 }
 
 /* État initial des éléments révélés au scroll (JS ajoute .is-inview).

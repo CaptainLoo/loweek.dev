@@ -45,6 +45,41 @@ export function initMotion(): void {
       });
     }
 
+    // Sortie du hero : le bloc glisse et s'estompe pendant qu'on le quitte
+    const hero = document.querySelector<HTMLElement>('[data-hero]');
+    if (hero) {
+      gsap.to(hero, {
+        yPercent: -12,
+        opacity: 0.25,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+    }
+
+    // Timeline : la ligne verticale se dessine au fil de la lecture
+    for (const line of document.querySelectorAll<HTMLElement>('[data-draw-line]')) {
+      gsap.fromTo(
+        line,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          transformOrigin: 'top center',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: line.parentElement,
+            start: 'top 70%',
+            end: 'bottom 60%',
+            scrub: true,
+          },
+        },
+      );
+    }
+
     // Parallaxe discrète : [data-parallax] dérive verticalement (transform only)
     for (const el of document.querySelectorAll<HTMLElement>('[data-parallax]')) {
       const amount = Number(el.dataset.parallax) || 40;

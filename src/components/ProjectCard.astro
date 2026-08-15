@@ -15,7 +15,7 @@ const href = localePath(locale, `/projets/${slug}/`);
 ---
 
 <a class="card" href={href} data-reveal>
-  <div class="card-media">
+  <div class="card-media" transition:name={`cover-${slug}`}>
     <Image
       src={project.data.cover}
       alt=""
@@ -24,7 +24,7 @@ const href = localePath(locale, `/projets/${slug}/`);
     />
   </div>
   <div class="card-body">
-    <h3>{project.data.title}</h3>
+    <h3 transition:name={`title-${slug}`}>{project.data.title}</h3>
     <p class="text-2">{project.data.summary}</p>
     <ul class="tech mono" role="list">
       {project.data.technologies.map((tech) => <li>{tech}</li>)}

@@ -66,7 +66,7 @@ test.describe('SEO & i18n transverses', () => {
     const page = await context.newPage();
     await page.goto('/fr/');
     await expect(page.locator('h1')).toContainText('Loïc Dumont');
-    await expect(page.locator('.teaser').first()).toBeVisible();
+    await expect(page.locator('.row').first()).toBeVisible();
     await page.goto('/fr/projets/loyalty-ranks/');
     await expect(page.locator('article h1')).toContainText('Loyalty Ranks');
     await expect(page.locator('.facet').first()).toBeVisible();
