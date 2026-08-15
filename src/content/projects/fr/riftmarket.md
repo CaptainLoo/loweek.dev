@@ -33,7 +33,7 @@ order: 1
 
 Riftbound décolle, mais acheter une carte précise au Canada relevait du
 parcours du combattant : plateformes américaines ou européennes, frais de
-change, douane. Vendre était pire — aucun canal local structuré. J'ai construit
+change, douane. Vendre était pire encore : aucun canal local structuré. J'ai construit
 la place qui manquait : **prix en dollars canadiens, communauté enracinée à
 Toronto**.
 
@@ -43,7 +43,7 @@ La difficulté d'une marketplace n'est pas d'afficher des cartes, c'est de
 faire circuler l'argent proprement entre inconnus :
 
 - **Stripe Connect** répartit chaque paiement entre les vendeurs concernés et
-  prélève la commission de la plateforme — pas d'argent qui transite par un
+  prélève la commission de la plateforme. Aucun argent ne transite par un
   compte personnel, conformité gérée par Stripe.
 - **Paniers par vendeur** : un acheteur qui commande chez trois vendeurs crée
   trois transactions distinctes, chacune avec son expédition.
@@ -61,5 +61,5 @@ annonces dessus, photos à l'appui.
 
 Le site tourne sur [riftmarket.ca](https://riftmarket.ca) avec ses premiers
 vendeurs et ses premières transactions. Version après version (V1.2
-aujourd'hui), il évolue au rythme des retours de la communauté — le même
+aujourd'hui), il évolue au rythme des retours de la communauté. Le même
 réflexe qu'en ops : livrer, mesurer, corriger.

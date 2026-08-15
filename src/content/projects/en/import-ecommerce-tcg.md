@@ -4,7 +4,7 @@ category: perso
 context: >-
   Independent business started in 2023: importing TCG products and
   distributing them online across several channels, alongside a full-time job.
-role: Founder — sourcing, import, multichannel sales, live selling
+role: Founder (sourcing, import, multichannel sales, live selling)
 technologies:
   - Whatnot
   - eBay

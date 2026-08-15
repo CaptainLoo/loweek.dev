@@ -31,7 +31,7 @@ order: 1
 ## A market that did not exist
 
 Riftbound is taking off, but buying a specific card in Canada was an obstacle
-course: US or European platforms, currency fees, customs. Selling was worse —
+course: US or European platforms, currency fees, customs. Selling was even worse:
 no structured local channel. I built the missing marketplace: **prices in
 Canadian dollars, community rooted in Toronto**.
 
@@ -41,7 +41,7 @@ The hard part of a marketplace is not displaying cards, it is moving money
 cleanly between strangers:
 
 - **Stripe Connect** splits every payment between the sellers involved and
-  collects the platform commission — no money passing through a personal
+  collects the platform commission. No money passes through a personal
   account, compliance handled by Stripe.
 - **Per-seller carts**: a buyer ordering from three sellers creates three
   distinct transactions, each with its own shipping.
@@ -58,4 +58,4 @@ data entry, sellers just create their listings on top, photos included.
 
 The site runs at [riftmarket.ca](https://riftmarket.ca) with its first sellers
 and first transactions. Version after version (V1.2 today), it evolves with
-community feedback — the same reflex as in ops: ship, measure, fix.
+community feedback. The same reflex as in ops: ship, measure, fix.

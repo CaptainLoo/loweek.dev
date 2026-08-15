@@ -1,12 +1,12 @@
 /* ---------------------------------------------------------------------------
-   Design tokens — loweek.dev
+   Design tokens : loweek.dev
    Thème : sombre, verrouillé au niveau de la page (Page Theme Lock).
    Un seul accent (lime acide) utilisé identiquement sur tout le site.
-   Rayons : surfaces nettes (0), éléments interactifs en pilule — règle unique.
+   Rayons : surfaces nettes (0), éléments interactifs en pilule : règle unique.
 --------------------------------------------------------------------------- */
 
 :root {
-  /* Couleurs — base sombre (jamais de #000 pur ni de #fff pur) */
+  /* Couleurs : base sombre (jamais de #000 pur ni de #fff pur) */
   --bg: #0f1014;
   --bg-raised: #16181d;
   --bg-overlay: rgb(15 16 20 / 0.85);
@@ -17,7 +17,7 @@
   --text-2: #a6abb6;
   --text-3: #7c8290;
 
-  /* Accent unique — lime acide. Verrouillé pour toute la page. */
+  /* Accent unique : lime acide. Verrouillé pour toute la page. */
   --accent: #c6f24e;
   --accent-strong: #d8fa6e;
   --on-accent: #101208;
@@ -52,7 +52,7 @@
   --page-max: 1400px;
   --page-pad: clamp(1.25rem, 4vw, 3.5rem);
 
-  /* Rayons — règle unique : surfaces nettes, interactifs en pilule */
+  /* Rayons : règle unique : surfaces nettes, interactifs en pilule */
   --radius-surface: 0px;
   --radius-pill: 999px;
 

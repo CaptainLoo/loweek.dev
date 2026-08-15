@@ -4,7 +4,7 @@ category: pro
 context: >-
   Banana Games & Hobby voulait se positionner sur Riftbound, un nouveau TCG,
   avec un objectif annoncé de 60 000 $ de ventes sur l'année.
-role: Création et pilotage du canal de A à Z — sourcing, catalogue, lancement, suivi
+role: Création et pilotage du canal de A à Z (sourcing, catalogue, lancement, suivi)
 technologies:
   - Shopify
   - Shopify Analytics
@@ -36,7 +36,7 @@ les indicateurs de vente.
 
 ## La stratégie : les tournois comme levier
 
-Sur un TCG naissant, le vrai goulot n'est pas la demande — ce sont les
+Sur un TCG naissant, le vrai goulot n'est pas la demande. Ce sont les
 **allocations** : les quantités que l'éditeur accorde à chaque boutique. Plutôt
 que d'attendre notre tour, nous avons investi le terrain que l'éditeur regarde
 vraiment : le **jeu organisé**. Multiplication des tournois en boutique,
@@ -45,7 +45,7 @@ fidélisent la communauté locale.
 
 Une boutique qui fait _jouer_ est plus précieuse pour un éditeur qu'une
 boutique qui ne fait que vendre : c'est elle qui fait grandir la base de
-joueurs. Cette visibilité s'est convertie en allocations croissantes — et
+joueurs. Cette visibilité s'est convertie en allocations croissantes, et
 chaque allocation supplémentaire, en chiffre d'affaires.
 
 ## Le verdict des chiffres

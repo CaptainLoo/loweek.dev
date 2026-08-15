@@ -101,7 +101,7 @@ export function initMotion(): void {
     };
   });
 
-  // Scroll-hijack horizontal des projets phares — desktop animé uniquement.
+  // Scroll-hijack horizontal des projets phares : desktop animé uniquement.
   // Ailleurs (mobile, reduced-motion, sans JS), la section reste une piste
   // horizontale native avec scroll-snap.
   mm.add('(prefers-reduced-motion: no-preference) and (min-width: 768px)', () => {

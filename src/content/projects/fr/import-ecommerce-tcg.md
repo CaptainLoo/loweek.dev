@@ -5,7 +5,7 @@ context: >-
   Activité indépendante lancée en 2023 : importer des produits TCG et les
   distribuer en ligne au travers de plusieurs canaux, en parallèle d'un emploi
   à temps plein.
-role: Fondateur — sourcing, import, vente multicanale, live selling
+role: Fondateur (sourcing, import, vente multicanale, live selling)
 technologies:
   - Whatnot
   - eBay

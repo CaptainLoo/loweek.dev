@@ -4,7 +4,7 @@ category: pro
 context: >-
   Banana Games & Hobby wanted to enter Riftbound, a new TCG, with an announced
   target of $60,000 in sales for the year.
-role: Built and ran the channel end to end — sourcing, catalog, launch, tracking
+role: Built and ran the channel end to end (sourcing, catalog, launch, tracking)
 technologies:
   - Shopify
   - Shopify Analytics
@@ -35,7 +35,7 @@ online simultaneously, then steering weekly through sales indicators.
 
 ## The strategy: tournaments as leverage
 
-On a young TCG, the real bottleneck is not demand — it is **allocations**: the
+On a young TCG, the real bottleneck is not demand. It is **allocations**: the
 quantities the publisher grants each store. Rather than waiting our turn, we
 invested in the field the publisher actually watches: **organized play**.
 More in-store tournaments, entry formats for new players, regular events that
@@ -43,7 +43,7 @@ build a loyal local community.
 
 A store that makes people _play_ is worth more to a publisher than a store
 that only sells: it is the one growing the player base. That visibility
-converted into growing allocations — and every extra allocation into revenue.
+converted into growing allocations, and every extra allocation into revenue.
 
 ## The numbers' verdict
 

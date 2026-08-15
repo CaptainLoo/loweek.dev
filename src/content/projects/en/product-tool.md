@@ -34,7 +34,7 @@ order: 2
 
 On a TCG store, every set release adds dozens of products: boosters, displays,
 cases, preorders. And the classic trap: the same carton sells **by the unit**
-and **by the case**. Two variants, one physical stock — managed by hand, they
+and **by the case**. Two variants, one physical stock. Managed by hand, they
 always end up diverging, all the way to overselling.
 
 ## The rule that rules everything
@@ -50,11 +50,11 @@ minutes behind missed webhooks; a "Resync all" button to take back control.
 
 ## The preorder module
 
-The most recent build — and the most useful feature in a TCG store, where
+The most recent build, and the most useful feature in a TCG store, where
 every major release is played out in preorders:
 
 - **Allocation as stock**: the quantity confirmed by the distributor becomes
-  the sellable stock. Once the allocation is sold, sales stop by themselves —
+  the sellable stock. Once the allocation is sold, sales stop by themselves:
   overselling a preorder becomes impossible.
 - **Impossible to ship too early**: every order containing a preorder line is
   automatically put on _fulfillment hold_ in Shopify.
@@ -62,7 +62,7 @@ every major release is played out in preorders:
   from oldest to newest; fully covered orders are released, partial receptions
   wait for the remainder, and any surplus becomes sellable stock.
 - **Automatic release**: once the allocation is fully received, the
-  "PREORDER" suffix and tag disappear from the product — no intervention.
+  "PREORDER" suffix and tag disappear from the product, with no intervention.
 
 Every step is written to the database before calling Shopify, with a recovery
 sweep: the process survives a crash and can be replayed safely.
@@ -73,7 +73,7 @@ sweep: the process survives a crash and can be replayed safely.
   brand → global), automatic tags, AI-written descriptions (Claude), unit/case
   variants with costs, dated preorders.
 - **Weighted-average-cost restocks**: every shipment updates the real cost of
-  stock — displayed margins become trustworthy again.
+  stock, and displayed margins become trustworthy again.
 - **Import**: pasting an admin or storefront link is enough to bring an
   existing product under management.
 

@@ -28,7 +28,7 @@ order: 1
 
 A high-volume TCG store gets requests wherever its customers live: the
 website email, a Gmail inbox, Shopify Inbox, Instagram DMs and the community
-Discord server. About ten messages per channel per day, fifty in total — with
+Discord server. About ten messages per channel per day, fifty in total, with
 no one dedicated to customer service. Each channel had its own tab, its own
 misses, its own delay. Urgent cases (a blocked order, a preorder to modify)
 waited behind general questions.

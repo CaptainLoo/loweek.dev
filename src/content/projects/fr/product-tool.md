@@ -35,7 +35,7 @@ order: 2
 Sur une boutique TCG, chaque sortie de set ajoute des dizaines de produits :
 boosters, displays, caisses, précommandes. Et le piège classique : le même
 carton se vend **à l'unité** et **en caisse**. Deux variantes, un seul stock
-physique — gérées à la main, elles finissent toujours par diverger, jusqu'à la
+physique. Gérées à la main, elles finissent toujours par diverger, jusqu'à la
 survente.
 
 ## La règle qui règle tout
@@ -53,12 +53,12 @@ un bouton « Resync all » pour reprendre la main.
 
 ## Le module précommandes
 
-Le chantier le plus récent — et la fonctionnalité la plus utile en boutique
+Le chantier le plus récent, et la fonctionnalité la plus utile en boutique
 TCG, où chaque sortie majeure se joue en précommande :
 
 - **L'allocation comme stock** : la quantité confirmée par le distributeur
   devient le stock vendable. Une fois l'allocation vendue, la vente s'arrête
-  toute seule — la survente d'une précommande devient impossible.
+  toute seule : la survente d'une précommande devient impossible.
 - **Impossible d'expédier trop tôt** : chaque commande contenant une
   précommande est mise en _fulfillment hold_ automatiquement sur Shopify.
 - **Réception FIFO** : à l'arrivée du stock, les unités reçues couvrent les
@@ -66,7 +66,7 @@ TCG, où chaque sortie majeure se joue en précommande :
   entièrement couvertes sont libérées, les réceptions partielles attendent le
   reliquat, le surplus devient du stock vendable.
 - **Release automatique** : quand l'allocation est entièrement reçue, le
-  suffixe « PREORDER » et le tag disparaissent du produit — sans intervention.
+  suffixe « PREORDER » et le tag disparaissent du produit, sans intervention.
 
 Chaque étape est écrite en base avant d'appeler Shopify, avec un balayage de
 reprise : le processus survit à un crash et peut être rejoué sans dégât.
@@ -77,7 +77,7 @@ reprise : le processus survit à un crash et peut être rejoué sans dégât.
   produit → marque → global), tags automatiques, description rédigée par IA
   (Claude), variantes unité/caisse avec coûts, précommande datée.
 - **Réassorts au coût moyen pondéré** : chaque arrivage met à jour le coût
-  réel du stock — les marges affichées redeviennent fiables.
+  réel du stock, et les marges affichées redeviennent fiables.
 - **Import** : coller un lien admin ou storefront suffit pour placer un
   produit existant sous gestion.
 

@@ -2,7 +2,7 @@ import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 /**
- * Contrat de contenu — voir specs/001-portfolio-loweek-dev/contracts/content-schema.md
+ * Contrat de contenu : voir specs/001-portfolio-loweek-dev/contracts/content-schema.md
  * Un contenu invalide fait échouer le build (FR-004, FR-006).
  */
 

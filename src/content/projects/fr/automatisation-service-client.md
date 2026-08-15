@@ -29,7 +29,7 @@ order: 1
 Une boutique TCG à fort volume reçoit des demandes partout où vivent ses
 clients : l'e-mail du site, une boîte Gmail, Shopify Inbox, les DM Instagram et
 le serveur Discord de la communauté. Une dizaine de messages par canal et par
-jour, soit une cinquantaine au total — sans personne dédiée au service client.
+jour, soit une cinquantaine au total, sans personne dédiée au service client.
 Chaque canal avait son onglet, ses oublis et son délai. Les urgences
 (commande bloquée, précommande à modifier) attendaient derrière des questions
 générales.

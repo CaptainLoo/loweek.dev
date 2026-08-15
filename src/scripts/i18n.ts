@@ -6,7 +6,7 @@ export function isLocale(value: string | undefined): value is Locale {
   return locales.includes(value as Locale);
 }
 
-/** Dictionnaire d'interface — le type commun garantit la parité des clés FR/EN. */
+/** Dictionnaire d'interface : le type commun garantit la parité des clés FR/EN. */
 type UIDict = {
   nav: { home: string; projects: string; experiences: string; contact: string; menu: string };
   categories: {
